@@ -685,7 +685,7 @@ def main():
     yr_s = 365.25 * 86400.0
     tau_eq_min_kyr = float((R_e_df2_kpc * kpc_m) / (np.sqrt(3.0) * c_si * yr_s * 1e3))  # v_parallel = sqrt(3) c
     tau_eq_max_kyr = float((R_e_df2_kpc * kpc_m) / (1.0 * c_si * yr_s * 1e3))          # v_parallel = 1.0 c
-    # External field of NGC 1052 (M_host ~ 1e11 M_sun at D ~ 65 kpc -> g_ext ~ 1.0e-10 m/s^2 vs internal g_int(R_e) ~ 5.9e-12 m/s^2):
+    # External field of NGC 1052 (M_host ~ 1e11 M_sun at D ~ 65 kpc -> g_ext ~ 1.0e-10 m/s^2 vs internal g_int(R_e) ~ 2.9e-12 m/s^2):
     g_int_df2 = float(G_si * (2.0e8 * Msun_kg) / (2.0 * ((R_e_df2_kpc * kpc_m) ** 2)))
     g_ext_ngc1052 = float(((300.0e3) ** 2) / (25.0 * kpc_m))  # NGC 1052 host well v_circ ~ 300 km/s at D_peri ~ 25 kpc -> 1.17e-10 m/s^2
     a_eff_si = 1.20e-10
