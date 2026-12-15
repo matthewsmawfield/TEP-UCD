@@ -11,7 +11,8 @@
   "n_galaxies": 175,
   "rar_prediction": {
     "n_points": 3389,
-    "primary_force_law": "g_obs = g_N + a_phi (action-derived additive force law from L_pp = -mc sqrt(-g_tilde_munu dx^mu dx^nu))",
+    "primary_force_law": "g_obs = g_N * (1 + 2 * beta_A^2 * y_tb) with exact two-branch cubic (k/sqrt2)*q*y_tb^2 + q^2*y_tb^3 = 1 (Paper 0 \u00a77)",
+    "low_gradient_interpolating_comparator_note": "a_phi*(a_phi + g_N) = g_N*a_eff omits the +2*xi k-mouflage branch and is retained strictly as a low-acceleration (q <= 1) galactic interpolating comparator, not a Solar-System law",
     "zero_gradient_regulator_eps_reg": 0.001,
     "calibration_provenance": "k_star = 4 sqrt(2) g_t / a_0 = 16.03 calibrated to empirical scale a_0 = 1.2e-10 m/s^2 (not an independent prediction of a_0)",
     "rms_log10_resid_coupled_gradient_additive": 0.19941890661009687,
@@ -260,7 +261,7 @@
     "note": "the xi coefficient controls suppression in the SPARC window (xi ~ 0.01-1); scanned to quantify the mid-range deformation the data would require if the offset were sector-internal"
   },
   "ambient_field_scan": {
-    "model": "g_obs = g_N + 2 g_t (ubar_solve(y) + u_amb)",
+    "model": "EFE stiffness closure: P_,X((ubar^2 + u_amb^2)/2) * ubar = g_N / g_t, g_obs = g_N + 2 g_t ubar",
     "scan": [
       {
         "u_ambient": 0.0,
@@ -270,36 +271,36 @@
       },
       {
         "u_ambient": 0.02,
-        "rms_log10_resid": 0.2829111713889271,
-        "median_log10_resid": -0.16324814587369896,
-        "median_log10_resid_deep": -0.21043979647675734
+        "rms_log10_resid": 0.2133620007229606,
+        "median_log10_resid": -0.07327432074714108,
+        "median_log10_resid_deep": -0.055736469421489396
       },
       {
         "u_ambient": 0.05,
-        "rms_log10_resid": 0.3766613203023035,
-        "median_log10_resid": -0.2563276001094725,
-        "median_log10_resid_deep": -0.3461112469142834
+        "rms_log10_resid": 0.21353478123073544,
+        "median_log10_resid": -0.02522996836418485,
+        "median_log10_resid_deep": 0.024986397565816252
       },
       {
         "u_ambient": 0.1,
-        "rms_log10_resid": 0.4966890311523771,
-        "median_log10_resid": -0.3770895786787975,
-        "median_log10_resid_deep": -0.5091746672267334
+        "rms_log10_resid": 0.2585978240708766,
+        "median_log10_resid": 0.04911701898029734,
+        "median_log10_resid_deep": 0.17488209590039633
       },
       {
         "u_ambient": 0.2,
-        "rms_log10_resid": 0.6598290567232722,
-        "median_log10_resid": -0.5547915748720185,
-        "median_log10_resid_deep": -0.7252489494428884
+        "rms_log10_resid": 0.3392108028100111,
+        "median_log10_resid": 0.17414654667210805,
+        "median_log10_resid_deep": 0.3309517588888448
       },
       {
         "u_ambient": 0.3,
-        "rms_log10_resid": 0.7729458354186648,
-        "median_log10_resid": -0.6779670635591508,
-        "median_log10_resid_deep": -0.8675802844503202
+        "rms_log10_resid": 0.3853594394308778,
+        "median_log10_resid": 0.24427731891142337,
+        "median_log10_resid_deep": 0.40470340630470114
       }
     ],
-    "note": "positive u_amb raises the predicted curve; since the transition residual is already negative (obs below pred), the scan bounds the ambient shear allowed by SPARC"
+    "note": "ambient cosmic-web shear u_amb increases nonlinear kinetic stiffness P_,X without adding a spurious inward radial monopole force; small u_amb ~ 0.02-0.05 gently damps the mid-range transition overshoot while u_amb >= 0.1 suppresses the deep low-g tail, bounding the average ambient shear across isolated SPARC disks to u_amb <= 0.05."
   },
   "upsilon_disk_scan": {
     "scan": [

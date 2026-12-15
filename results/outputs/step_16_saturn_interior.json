@@ -267,5 +267,6 @@
     "R_grad_over_R_T": 1.16,
     "note": "Earth (screened-side, PREM) for reference from Step 14."
   },
-  "interpretation": "For unscreened interiors (rho < rho_T everywhere), the field gradient tracks the density profile and the r^2-weighted gradient centroid R_grad marks where the interior temporal structure concentrates. Compare R_grad/R_T between Saturn (S=0.314, ambient branch) and Jupiter (S=0.405, soliton branch)."
+  "interpretation": "For unscreened interiors (rho < rho_T everywhere), the field gradient tracks the density profile and the r^2-weighted gradient centroid R_grad marks where the interior temporal structure concentrates. Compare R_grad/R_T between Saturn (S=0.314, ambient branch) and Jupiter (S=0.405, soliton branch).",
+  "interior_scope": "Reduced Picard comparison only for the interior. Step 17 supplies the two-branch solution. Ring geometry is independent."
 }

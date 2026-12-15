@@ -73,6 +73,10 @@
 </p>
 
 <p>
+    A related structural question is whether combining a saturation density $\rho_T \approx 20\text{ g/cm}^3$ with the low-acceleration kinetic operator $P_{,X}(\xi) = k\sqrt{\xi} + 2\xi$ ($g_t = cH_0/2$) introduces a galactic-scale violation of the external Weak Equivalence Principle between dense stars ($\bar\rho_\odot \approx 1.41\text{ g/cm}^3$, core $\rho_c \approx 153\text{ g/cm}^3$) and diffuse interstellar gas ($\rho_{\rm gas} \sim 10^{-24}\text{ g/cm}^3$), analogous to the Wang–Hui–Khoury thin-shell decoupling in Chameleon theories (Wang, Hui &amp; Khoury 2012). In Chameleon models, a star's interior field locks onto a deep potential minimum that screens the entire body from the external galactic scalar gradient, causing dense stars and unscreened diffuse gas in the same galactic orbit to fall at different rates and separating the stellar and gaseous disks. In the two-branch TEP action, no such decoupling occurs for two independent reasons. First, under the Cassini-compatible quartic potential ($\lambda = 7.53 \times 10^{-66}$), the interior potential-minimum excursion at $\rho_T$ is $u_{\min}(\rho_T) = 6.9 \times 10^{-9} \ll 1$ (Appendix C.2), more than two orders of magnitude smaller than the ambient Galactic temporal depth $u_{\rm gal} \simeq (v_{\rm gal}/c)^2 \approx 5.4 \times 10^{-7}$: the local quartic equilibrium never pins the field against the external Galactic potential or creates an opaque thin shell against the halo gradient. Second, in the divergence-form chronometric field equation $\nabla\cdot\bigl[P_{,X}(\xi)\nabla u\bigr] = (\beta_A/M_{\rm Pl}^2)\rho_b$, integrating the scalar stress-energy tensor $T^{\mu\nu}_{(\phi)}$ over a spherical control surface $\partial\Omega$ enclosing a compact star embedded in a slowly varying galactic gradient $\nabla u_{\rm ext}$ ($R_* \ll r_{\rm sat} \ll R_{\rm gal}$, where $r_{\rm sat} = \sqrt{GM_*/g_t} \sim 7\times 10^3\text{ AU} \sim 0.03\text{ pc}$ for $1\,M_\odot$) guarantees by Gauss's law and momentum conservation that the internal self-field cancels identically over the closed surface, while outside $r_{\rm sat}$ the external halo gradient dominates the kinetic argument $\xi$ uniformly. The center-of-mass acceleration of a dense star and a diffuse H I cloud in the same galactic orbit therefore respond identically to the external potential gradient, $\mathbf{a}_{\rm COM} = -\nabla\Phi_N - c^2\beta_A\nabla u_{\rm ext}$ up to multipole tidal corrections of order $(r_{\rm sat}/R_{\rm gal})^2 \sim 10^{-11}$. This analytical WEP protection is confirmed directly by the SPARC rotation-curve residual audit in Section 3 (`step_7_sparc_residuals.json`, $n = 168$), which spans gas-dominated dwarfs to star-dominated spirals and shows no significant dependence of the TEP onset residual on gas fraction ($r = -0.153$, $p_{\rm adj} = 0.191$ after four-test correction).
+</p>
+
+<p>
     The bulk density of zero-pressure condensed matter is governed by valence Coulomb packing on the scale of the Bohr radius $a_0 = (\alpha m_e)^{-1}$ ($\rho_{\rm solid} \sim A m_p / (\frac{4\pi}{3} r_s^3 a_0^3) \sim 3\text{--}10$ g/cm$^3$ for typical terrestrial rock and iron with Wigner–Seitz radius $r_s \sim 2\text{--}3$), whereas the inner Thomas-Fermi core screening radius $R_{\rm TF} \approx a_0 Z^{-1/3}$ characterizes the high-compression regime where inner electron shells overlap:
 </p>
 
@@ -152,7 +156,7 @@
     \(R_T(M)\). Once \(\rho_T\) and the corpus branch of \(\lambda\) are
     specified, the field equation determines a smooth crossover between
     Compton-unresolved and Compton-resolved regimes
-    (\(\lambda_c(\bar\rho)\) versus \(R_T(M)\)). On the canonical-kinetic benchmark at the fixed Cassini-compatible corpus normalization (\(\lambda = 7.53\times 10^{-66}\), \(\rho_T = 20\) g/cm³), Step 14 (Figure 1; Appendix B.2) solves this boundary-value problem across a 4-layer PREM Earth density profile (\(\rho \sim 3.5\text{–}12.9\) g/cm³), recovering a radial transition-gradient centroid at \(R_{\rm grad} = 4{,}875\) km (\(1.18\,R_T(M_\oplus)\)) and a projected 3-D Yukawa surface spatial-kernel decay length of \(L_c^{\rm PREM} = 4{,}010\) km (\(L_c^{\rm PREM}/R_T(M_\oplus) = 0.967\)), while solving the coupled 1-D spherical nonlinear two-branch kinetic operator \(\nabla\cdot(P_{,X}\nabla u) = M_{\rm Pl}^{-2}V_{\rm eff}'(u)\) (Eq.&nbsp;\(\ref{eq:nonlinear_chameleon_eom}\)) directly via 100-iteration damped Picard relaxation (\(\|\Delta u^{(100)}\|_\infty/\|u\|_\infty = 2.67 \times 10^{-14}\); Step 14, Appendix C.2) recovers \(R_{\rm grad}^{\rm NL\text{-}PREM} = 4{,}810\) km (\(1.160\,R_T(M_\oplus)\)), \(L_c^{\rm NL\text{-}PREM} = 3{,}957\) km, and \(L_c^{\rm NL,vol} = 3{,}170\) km. Extending this radial nonlinear solve to non-spherical 3-D azimuthal heliocentric-motion anisotropy and deriving \(\rho_T\) itself from vacuum microphysics remain targets for future work.
+    (\(\lambda_c(\bar\rho)\) versus \(R_T(M)\)) in the unit-kinetic benchmark. In the full kinetic equation, flux through the boundary also controls retention. Step 17 finds a leaking terrestrial solution with a well-defined gradient centroid and a spatial response that depends on source geometry.
 </p>
 
 <p>
@@ -180,7 +184,7 @@
     quartic coupling \(\lambda = 7.5\times10^{-66}\), equivalently
     \(\Lambda_V \equiv \lambda^{1/4}M_{\rm Pl} \approx 1.3\times10^{2}\) GeV
     (Box 6.5, Appendix C; step 14). The kinetic completion carries its own
-    distinct scale, \(\Lambda_X = \sqrt{M_{\rm Pl}H_0} \approx 1.9\) meV,
+    distinct scale, \(\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} \approx 1.9\) meV,
     which sets the Temporal-Shear threshold and plays no role in the
     amplitude-sector density argument.
 </p>

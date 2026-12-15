@@ -8,20 +8,180 @@
     0.5,
     0.7
   ],
+  "ups_d_branches": [
+    0.5,
+    0.35
+  ],
   "hi_factor": 1.33,
+  "statistic_definitions": {
+    "median_vobs_over_vpred": "median of the outer-edge observed/predicted velocity ratio; a normalization-bias statistic, NOT a coefficient of determination",
+    "rms_log10_resid": "root-mean-square log10(v_obs/v_pred) residual in dex",
+    "per_galaxy": "PRIMARY aggregation: last three outer points averaged to one log-residual per galaxy; the galaxy is the independent unit",
+    "point_pooled": "SECONDARY diagnostic: all outer points pooled; intra-galaxy points are correlated"
+  },
   "outer_edge": {
-    "median_vobs_over_vpred_coupled_additive": 0.9602971829084997,
-    "median_log10_resid_coupled_additive": -0.017594345164204925,
-    "rms_log10_resid_coupled_additive": 0.08405435326197278,
-    "n_points": 405,
+    "coupled_additive": {
+      "per_galaxy": {
+        "median_vobs_over_vpred": 0.9568470830255195,
+        "median_log10_resid": -0.019157462750436376,
+        "rms_log10_resid": 0.08346753914965678,
+        "n": 135
+      },
+      "point_pooled": {
+        "median_vobs_over_vpred": 0.9602971829084997,
+        "median_log10_resid": -0.017594345164204925,
+        "rms_log10_resid": 0.08405435326197278,
+        "n": 405
+      }
+    },
+    "quadrature": {
+      "per_galaxy": {
+        "median_vobs_over_vpred": 1.0096956530691312,
+        "median_log10_resid": 0.004190486543805297,
+        "rms_log10_resid": 0.080574751371649,
+        "n": 135
+      },
+      "point_pooled": {
+        "median_vobs_over_vpred": 1.0108759989765699,
+        "median_log10_resid": 0.004697885301111044,
+        "rms_log10_resid": 0.08119938026946287,
+        "n": 405
+      }
+    },
+    "uncoupled": {
+      "per_galaxy": {
+        "median_vobs_over_vpred": 0.909779457339519,
+        "median_log10_resid": -0.04106387368853605,
+        "rms_log10_resid": 0.092014159576766,
+        "n": 135
+      },
+      "point_pooled": {
+        "median_vobs_over_vpred": 0.9101436545061856,
+        "median_log10_resid": -0.04089005445310795,
+        "rms_log10_resid": 0.09254978293043735,
+        "n": 405
+      }
+    },
     "n_galaxies": 135,
-    "median_vobs_over_vpred_quadrature": 1.0108759989765699,
-    "median_log10_resid_quadrature": 0.004697885301111044,
-    "rms_log10_resid_quadrature": 0.08119938026946287,
-    "median_vobs_over_vpred": 0.9101436545061856,
-    "median_log10_resid": -0.04089005445310795,
-    "rms_log10_resid": 0.09254978293043735,
+    "n_points": 405,
     "median_gN_over_gt": 0.019757469505757238
+  },
+  "outer_edge_mlr_branches": {
+    "ups_d_0.50": {
+      "coupled_additive": {
+        "per_galaxy": {
+          "median_vobs_over_vpred": 0.9568470830255195,
+          "median_log10_resid": -0.019157462750436376,
+          "rms_log10_resid": 0.08346753914965678,
+          "n": 135
+        },
+        "point_pooled": {
+          "median_vobs_over_vpred": 0.9602971829084997,
+          "median_log10_resid": -0.017594345164204925,
+          "rms_log10_resid": 0.08405435326197278,
+          "n": 405
+        }
+      },
+      "quadrature": {
+        "per_galaxy": {
+          "median_vobs_over_vpred": 1.0096956530691312,
+          "median_log10_resid": 0.004190486543805297,
+          "rms_log10_resid": 0.080574751371649,
+          "n": 135
+        },
+        "point_pooled": {
+          "median_vobs_over_vpred": 1.0108759989765699,
+          "median_log10_resid": 0.004697885301111044,
+          "rms_log10_resid": 0.08119938026946287,
+          "n": 405
+        }
+      },
+      "uncoupled": {
+        "per_galaxy": {
+          "median_vobs_over_vpred": 0.909779457339519,
+          "median_log10_resid": -0.04106387368853605,
+          "rms_log10_resid": 0.092014159576766,
+          "n": 135
+        },
+        "point_pooled": {
+          "median_vobs_over_vpred": 0.9101436545061856,
+          "median_log10_resid": -0.04089005445310795,
+          "rms_log10_resid": 0.09254978293043735,
+          "n": 405
+        }
+      },
+      "n_galaxies": 135,
+      "n_points": 405,
+      "median_gN_over_gt": 0.019757469505757238
+    },
+    "ups_d_0.35": {
+      "coupled_additive": {
+        "per_galaxy": {
+          "median_vobs_over_vpred": 1.0155877704342566,
+          "median_log10_resid": 0.006717462519824819,
+          "rms_log10_resid": 0.08249757786442889,
+          "n": 135
+        },
+        "point_pooled": {
+          "median_vobs_over_vpred": 1.0138635931471132,
+          "median_log10_resid": 0.005979528243375646,
+          "rms_log10_resid": 0.0831779293653984,
+          "n": 405
+        }
+      },
+      "quadrature": {
+        "per_galaxy": {
+          "median_vobs_over_vpred": 1.0665082024555947,
+          "median_log10_resid": 0.027964199933130752,
+          "rms_log10_resid": 0.08536228211682267,
+          "n": 135
+        },
+        "point_pooled": {
+          "median_vobs_over_vpred": 1.0674653603652562,
+          "median_log10_resid": 0.028353790913632774,
+          "rms_log10_resid": 0.08603491453463188,
+          "n": 405
+        }
+      },
+      "uncoupled": {
+        "per_galaxy": {
+          "median_vobs_over_vpred": 0.9690122174069191,
+          "median_log10_resid": -0.013670747284674302,
+          "rms_log10_resid": 0.08464305092533951,
+          "n": 135
+        },
+        "point_pooled": {
+          "median_vobs_over_vpred": 0.9651010398235531,
+          "median_log10_resid": -0.015427216458579139,
+          "rms_log10_resid": 0.08530662630985976,
+          "n": 405
+        }
+      },
+      "n_galaxies": 135,
+      "n_points": 405,
+      "median_gN_over_gt": 0.01652396142102759
+    }
+  },
+  "btfr_correlation": {
+    "definition": "coefficient of determination of log10(M_b/Msun) vs log10(V_flat) with the Lelli+2016 Table-1 mass convention (Ups_d=0.5, 1.33 M_HI); velocity-error and distance covariance and intrinsic scatter not included in r^2 itself",
+    "all": {
+      "label": "all galaxies",
+      "n": 135,
+      "pearson_r2": 0.8816244951264779,
+      "spearman_rho2": 0.9006518669143682
+    },
+    "quality_filtered_Q_le_2_inc_ge_30": {
+      "label": "Q<=2, inc>=30 deg (Lelli+2016 quality cut)",
+      "n": 123,
+      "pearson_r2": 0.9285871473407238,
+      "spearman_rho2": 0.9155854175866667
+    },
+    "high_quality_Q_eq_1_inc_ge_30": {
+      "label": "Q==1, inc>=30 deg",
+      "n": 83,
+      "pearson_r2": 0.927480572053889,
+      "spearman_rho2": 0.9022248436112741
+    }
   },
   "asymptotic": {
     "n": 135,

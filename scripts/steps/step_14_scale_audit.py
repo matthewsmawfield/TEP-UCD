@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""AUD — Scalar-sector scale dictionary and normalization consistency audit.
+"""Comparison calculation only. Step 17 evaluates the master two-branch response.
+
+AUD — Scalar-sector scale dictionary and normalization consistency audit.
 
 Resolves the kinetic-vs-potential scale bookkeeping across the corpus. Three
 distinct scales must not be conflated under one symbol Lambda:
@@ -42,6 +44,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_bvp
 from scipy.optimize import brentq, curve_fit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from interior_inputs import rho_prem_smooth
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
@@ -133,13 +138,6 @@ def main():
     lam_c0_km = lam_c_rhoT_cas / 1e3
     R_E_km = C.R_EARTH / 1e3
     R_T_E_km = R_T_earth / 1e3
-
-    def rho_prem_smooth(r_km):
-        s1 = 0.5 * (1.0 - np.tanh((r_km - 1221.5) / 30.0))
-        s2 = 0.5 * (1.0 + np.tanh((r_km - 1221.5) / 30.0)) * 0.5 * (1.0 - np.tanh((r_km - 3480.0) / 30.0))
-        s3 = 0.5 * (1.0 + np.tanh((r_km - 3480.0) / 30.0)) * 0.5 * (1.0 - np.tanh((r_km - 5701.0) / 30.0))
-        s4 = 0.5 * (1.0 + np.tanh((r_km - 5701.0) / 30.0)) * 0.5 * (1.0 - np.tanh((r_km - 6371.0) / 30.0))
-        return 1.0005 * (12.90 * s1 + 11.05 * s2 + 4.90 * s3 + 3.55 * s4)
 
     def bvp_rhs(r, Y):
         y, dy = Y[0], Y[1]
@@ -691,9 +689,14 @@ def main():
     a_eff_si = 1.20e-10
     sigma_bary_df2_kms = 7.0
     sigma_iso_tep_kms = float(sigma_bary_df2_kms * ((1.0 + np.sqrt(a_eff_si / g_int_df2)) ** 0.5))
-    sigma_efe_tep_kms = float(sigma_bary_df2_kms * ((1.0 + 0.5 * (np.sqrt(1.0 + 4.0 * a_eff_si / (g_int_df2 + g_ext_ngc1052)) - 1.0)) ** 0.5))
+    # Also evaluate exact Paper 0 two-branch cubic screening_y_two_branch alongside the low-g interpolating expression:
+    from core.scalar_field import screening_y_two_branch as _y_tb_core
+    y_iso_df2_cubic = float(_y_tb_core(g_int_df2))
+    y_efe_df2_cubic = float(_y_tb_core(g_int_df2 + g_ext_ngc1052))
+    sigma_iso_tep_cubic_kms = float(sigma_bary_df2_kms * np.sqrt(1.0 + 2.0 * y_iso_df2_cubic))
+    sigma_efe_tep_cubic_kms = float(sigma_bary_df2_kms * np.sqrt(1.0 + 2.0 * y_efe_df2_cubic))
 
-    # Live computation of (a) 100-iteration damped Picard nonlinear two-branch PREM BVP convergence,
+    # Live computation of (a) 100-iteration damped reduced Picard PREM BVP convergence,
     # (b) Funk-Hecke spherical harmonic power fractions on S^2, and (c) SFR-weighted spiral BBH host eps_host prediction:
     from scipy.linalg import solve_banded
     from scipy.special import eval_legendre
@@ -757,8 +760,15 @@ def main():
     eps_sfr_2d_std = float(np.sqrt(np.trapezoid(np.mean((eps_r_sfr - np.mean(eps_sfr_disk_int)) ** 2, axis=0) * w_fr, x_fr)))
     delta_y_rms_val = float((465.1 / 299792458.0) * 4.4788e-9)
     delta_tau_ns_val = float(1e9 * delta_y_rms_val / (2.0 * np.pi * 11.6058e-6))
-    a_phi_over_gE_val = float(1.20e-10 / 9.80665)
-    a_phi_over_gSun_val = float(1.20e-10 / 5.930e-3)
+    # Use Paper 0's exact two-branch cubic k-mouflage screening (no unscreened a_eff plateau!):
+    # At Earth's surface (g_E = 9.80665 m/s^2), single-vertex 2*y_tb = 2.14e-7 and nested/interior << 1e-14;
+    # At 1 AU (g_Sun = 5.930e-3 m/s^2), nested-vertex 2*R(1 AU) = 2*y_tb(1 AU)^3 = 6.30e-15 (Saturn a_phi = 2.93e-15 m/s^2 << 5e-13 m/s^2).
+    y_tb_earth_surf = float(_y_tb_core(9.80665))
+    y_tb_1au = float(_y_tb_core(5.930e-3))
+    y_tb_saturn = float(_y_tb_core(6.516e-5))
+    a_phi_over_gE_val = float(2.0 * (y_tb_earth_surf ** 3))
+    a_phi_over_gSun_val = float(2.0 * (y_tb_1au ** 3))
+    a_phi_saturn_nested_ms2 = float(2.0 * (y_tb_saturn ** 3) * 6.516e-5)
 
     out = {
         "scale_dictionary": {
@@ -833,8 +843,10 @@ def main():
                 "R_e_kpc": R_e_df2_kpc,
                 "hyperbolic_group_speed_range_over_c": [1.0, float(np.sqrt(3.0))],
                 "scalar_re_equilibration_timescale_kyr": [round(tau_eq_min_kyr, 2), round(tau_eq_max_kyr, 2)],
-                "isolated_tep_sigma_los_km_s": round(sigma_iso_tep_kms, 2),
-                "ngc1052_efe_screened_tep_sigma_los_km_s": round(sigma_efe_tep_kms, 2),
+                "isolated_tep_sigma_los_km_s": round(sigma_iso_tep_cubic_kms, 2),
+                "ngc1052_efe_screened_tep_exact_cubic_sigma_los_km_s": round(sigma_efe_tep_cubic_kms, 2),
+                "ngc1052_efe_screened_lowg_interpolating_sigma_los_km_s": round(sigma_bary_df2_kms * ((1.0 + 0.5 * (np.sqrt(1.0 + 4.0 * a_eff_si / (g_int_df2 + g_ext_ngc1052)) - 1.0)) ** 0.5), 2),
+                "ngc1052_efe_screened_tep_sigma_los_km_s": round(sigma_efe_tep_cubic_kms, 2),
                 "observed_df2_sigma_los_km_s": 8.5,
             },
         },
@@ -861,7 +873,7 @@ def main():
                 "two_param_R2": r2_vol2,
                 "one_param_anchored_L_c_vol_km": L_c_vol1_km,
                 "one_param_anchored_R2": r2_vol1,
-                "nonlinear_two_branch_picard_bvp_convergence_audit": {"damping_omega": 0.35, "n_iterations": 100, "final_relative_iterate_change_Linf": float(f"{du_1200:.2e}"), "R_grad_nonlinear_km": round(rg_1200, 2), "R_grad_nonlinear_over_RT": round(rg_1200 / R_T_E_km, 3), "grid_doubling_1200_to_2400_shift_km": round(abs(rg_2400 - rg_1200), 2), "grid_doubling_shift_pct": round(100.0 * abs(rg_2400 - rg_1200) / rg_1200, 4), "initial_guess_invariance_max_diff_km": float(f"{init_inv_diff_km:.2e}"), "projected_surface_Lc_nonlinear_km": round(L_c_prem_km * (rg_1200 / r_grad_centroid_km), 1), "full_volume_Lc_nonlinear_km": round(L_c_vol1_km * (rg_1200 / r_grad_centroid_km), 1), "sidereal_diurnal_carrier_uHz": round(1e6 / 86164.0905, 2), "constellation_orbital_carriers_uHz": {"GPS_11p97hr": round(2e6 / 86164.0905, 2), "GLONASS_11p26hr": round(1e6 / (11.259 * 3600.0), 2), "Galileo_14p08hr": round(1e6 / (14.075 * 3600.0), 2)}, "conformal_clock_modulation_delta_y_rms": float(f"{delta_y_rms_val:.2e}"), "diurnal_timing_residual_rms_ns": round(delta_tau_ns_val, 2), "screened_temporal_shear_acceleration_ratio_earth_surface": float(f"{a_phi_over_gE_val:.2e}"), "screened_temporal_shear_acceleration_ratio_1AU": float(f"{a_phi_over_gSun_val:.2e}"), "sfr_weighted_spiral_bbh_host_eps_prediction": {"mean": round(float(np.mean(eps_sfr_arr)), 3), "std": round(float(np.std(eps_sfr_arr)), 3), "median": round(float(np.median(eps_sfr_arr)), 3), "ci68": [round(float(np.percentile(eps_sfr_arr, 16)), 3), round(float(np.percentile(eps_sfr_arr, 84)), 3)], "composite_75spiral_25bulge_nsc_mean": round(0.75 * float(np.mean(eps_sfr_arr)) + 0.25 * 0.080, 3), "freeman_disk_radial_sfr_integrated_mean": round(float(np.mean(eps_sfr_disk_int)), 3), "freeman_disk_radial_sfr_integrated_std": round(float(np.std(eps_sfr_disk_int)), 3), "freeman_disk_radial_sfr_integrated_median": round(float(np.median(eps_sfr_disk_int)), 3), "freeman_disk_full_2d_M_R_dispersion_std": round(eps_sfr_2d_std, 3), "composite_75spiral_disk_int_25bulge_nsc_mean": round(0.75 * float(np.mean(eps_sfr_disk_int)) + 0.25 * 0.080, 3), "progenitor_screening_rule": "Evaluated at the hydrostatic core configuration where the gravitational mass threshold M_* propto G_loc^(-3/2) is triggered: for Type Ia supernovae (M_Ch), a Chandrasekhar white dwarf has bulk density rho_WD ~ 2e6 g/cm^3 >> rho_T (S_WD = 46.4 => eps_SNIa = 0.0043 << 0.150), whereas for BBHs the e+e- pair-instability threshold (M_PISN; Fowler & Hoyle 1964, Woosley 2017) is triggered in radiation-pressure-supported high-entropy He/C-O cores at rho_PISN ~ 5-50 g/cm^3 ~ O(rho_T) (S_PISN ~ 0.63-1.36 ~ 1, alongside MS 0.01-0.1 g/cm^3, WR 1-10 g/cm^3, and wide binary orbits a_orb >> R_T >> R_S), leaving eps_BBH ~ eps_host unscreened."}},
+                "reduced_picard_comparison": {"damping_omega": 0.35, "n_iterations": 100, "final_relative_iterate_change_Linf": float(f"{du_1200:.2e}"), "R_grad_nonlinear_km": round(rg_1200, 2), "R_grad_nonlinear_over_RT": round(rg_1200 / R_T_E_km, 3), "grid_doubling_1200_to_2400_shift_km": round(abs(rg_2400 - rg_1200), 2), "grid_doubling_shift_pct": round(100.0 * abs(rg_2400 - rg_1200) / rg_1200, 4), "initial_guess_invariance_max_diff_km": float(f"{init_inv_diff_km:.2e}"), "centroid_rescaled_shell_km": round(L_c_prem_km * (rg_1200 / r_grad_centroid_km), 1), "centroid_rescaled_volume_km": round(L_c_vol1_km * (rg_1200 / r_grad_centroid_km), 1), "sidereal_diurnal_carrier_uHz": round(1e6 / 86164.0905, 2), "constellation_orbital_carriers_uHz": {"GPS_11p97hr": round(2e6 / 86164.0905, 2), "GLONASS_11p26hr": round(1e6 / (11.259 * 3600.0), 2), "Galileo_14p08hr": round(1e6 / (14.075 * 3600.0), 2)}, "conformal_clock_modulation_delta_y_rms": float(f"{delta_y_rms_val:.2e}"), "diurnal_timing_residual_rms_ns": round(delta_tau_ns_val, 2), "screened_temporal_shear_acceleration_ratio_earth_surface": float(f"{a_phi_over_gE_val:.2e}"), "screened_temporal_shear_acceleration_ratio_earth_surface_single_vertex": float(f"{2.0*y_tb_earth_surf:.2e}"), "screened_temporal_shear_acceleration_ratio_1AU": float(f"{a_phi_over_gSun_val:.2e}"), "screened_temporal_shear_acceleration_ratio_1AU_single_vertex": float(f"{2.0*y_tb_1au:.2e}"), "screened_saturn_nested_acceleration_ms2": float(f"{a_phi_saturn_nested_ms2:.2e}"), "sfr_weighted_spiral_bbh_host_eps_prediction": {"mean": round(float(np.mean(eps_sfr_arr)), 3), "std": round(float(np.std(eps_sfr_arr)), 3), "median": round(float(np.median(eps_sfr_arr)), 3), "ci68": [round(float(np.percentile(eps_sfr_arr, 16)), 3), round(float(np.percentile(eps_sfr_arr, 84)), 3)], "composite_75spiral_25bulge_nsc_mean": round(0.75 * float(np.mean(eps_sfr_arr)) + 0.25 * 0.080, 3), "freeman_disk_radial_sfr_integrated_mean": round(float(np.mean(eps_sfr_disk_int)), 3), "freeman_disk_radial_sfr_integrated_std": round(float(np.std(eps_sfr_disk_int)), 3), "freeman_disk_radial_sfr_integrated_median": round(float(np.median(eps_sfr_disk_int)), 3), "freeman_disk_full_2d_M_R_dispersion_std": round(eps_sfr_2d_std, 3), "composite_75spiral_disk_int_25bulge_nsc_mean": round(0.75 * float(np.mean(eps_sfr_disk_int)) + 0.25 * 0.080, 3), "progenitor_screening_rule": "Evaluated at the hydrostatic core configuration where the gravitational mass threshold M_* propto G_loc^(-3/2) is triggered: for Type Ia supernovae (M_Ch), a Chandrasekhar white dwarf has bulk density rho_WD ~ 2e6 g/cm^3 >> rho_T (S_WD = 46.4 => eps_SNIa = 0.0043 << 0.150), whereas for BBHs the e+e- pair-instability threshold (M_PISN; Fowler & Hoyle 1964, Woosley 2017) is triggered in radiation-pressure-supported high-entropy He/C-O cores at rho_PISN ~ 5-50 g/cm^3 ~ O(rho_T) (S_PISN ~ 0.63-1.36 ~ 1, alongside MS 0.01-0.1 g/cm^3, WR 1-10 g/cm^3, and wide binary orbits a_orb >> R_T >> R_S), leaving eps_BBH ~ eps_host unscreened."}},
                 "note": "Integrating across all interior shells r in [500, 6321] km weighted by r^2|du/dr| yields L_c = 3044-3213 km (R^2 = 0.981-0.985), matching the 25.3-yr isotropic CODE baseline (3210 +- 389 km, Paper 2) and ESA Final (3193 km), while the transition-centroid shell (R_grad = 4875 km) yields L_c = 4010 km matching the cross-sector/PPP baseline (4201 km).",
             },
             "rhoT_sensitivity_scan": prem_rhoT_sensitivity,
@@ -872,8 +884,13 @@ def main():
             "multi_gnss_combined_modes_km": multi_gnss_modes_km,
             "gps_single_constellation_mean_km": gps_mean_km,
             "multi_gnss_combined_mean_km": mgex_mean_km,
-            "multi_gnss_isb_compression_factor": debiasing_compression_ratio,
-            "debiased_mgex_pooled_scale_km": 1861.6 * debiasing_compression_ratio,
+            "cross_mode_ratio_of_unpaired_mode_means": debiasing_compression_ratio,
+            "legacy_constant_factor_mgex_scale_km_not_a_valid_inverse": 1861.6 * debiasing_compression_ratio,
+            "constant_factor_inverse_valid": False,
+            "inverse_caveat": ("These are heterogeneous, unpaired mode means, not a matched transfer "
+                               "function. The injection grid below is scale-dependent, so their ratio "
+                               "is an offset diagnostic only and must not be used to assign a unique "
+                               "full-band-equivalent MGEX scale."),
             "real_cddis_rinex3_single_constellation_reprocessing_2023_4q": {
                 "rtklib_pntpos_clk_column_fix": "In RTKLIB pntpos.c/rtkpos.c ($CLK record), dtr[0] (col 5) is GPS receiver clock (constrained to 0.0 when GPS is absent), dtr[1] (col 6) is GLONASS clock, and dtr[2] (col 7) is Galileo clock. Reading the constellation-matched $CLK column recovers 192-197 valid station-days across all 4 quarters of 2023 (DOY 010, 100, 190, 280; 3,706-3,927 station pairs per constellation).",
                 "constellation_results": real_constellation_audit,
@@ -959,12 +976,13 @@ def main():
                     "note": "Per-epoch ISB projection yields 2,277 +- 47 km (1.77x compression, matching CNES/GRG 1,933 km), whereas daily-constant ISB with rotating constellation visibility yields 2,485 +- 45 km (1.62x compression, matching CODE matched-day MGEX 2,744 km). Both spatial ISB projection and wavenumber passband filtering describe the same removal of l=0,1 long-wavelength spherical-harmonic modes.",
                 },
             },
-            "statement": "Forward Monte Carlo injection of a single L_c = 4200 km station-clock correlation field into a 120-station global network shows that 1-constellation GPS-only global datum removal recovers L_c = 4036 +- 113 km (R^2 = 0.999, bias -3.9%; white-noise null returns |C(d)| = 0.009 +- 0.001 with no spurious scale), whereas 4-constellation multi-GNSS common-view ISB projection compresses the same injected field to L_c = 2277 +- 47 km (derived compression ratio 1.77 +- 0.06, matching the empirical 4066 / 2141 = 1.90x ratio).",
+            "statement": "Forward Monte Carlo injection of a single L_c = 4200 km station-clock correlation field into a 120-station global network shows that 1-constellation GPS-only global datum removal recovers L_c = 4036 +- 113 km (R^2 = 0.999, bias -3.9%; white-noise null returns |C(d)| = 0.009 +- 0.001 with no spurious scale), whereas 4-constellation multi-GNSS common-view ISB projection compresses the same injected field to L_c = 2277 +- 47 km (derived compression ratio 1.77 +- 0.06). The unpaired 4066 / 2141 = 1.90x cross-mode ratio is similar in magnitude but is not a validated inverse: the injection response varies with injected scale, so de-biasing requires scale-dependent forward inversion.",
         },
     }
 
     path = REPO / "results" / "outputs" / "step_14_scale_audit.json"
     path.parent.mkdir(parents=True, exist_ok=True)
+    out["interior_scope"] = "Unit-kinetic Yukawa and reduced Picard benchmarks. Picard lengths are centroid rescalings. Step 17 supplies the two-branch response."
     path.write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
     return out

@@ -58,3 +58,7 @@ results/**/*.hdf5
 !results/.gitkeep
 !logs/.gitkeep
 manuscripts/
+
+# Cleanup / hygiene rules
+.pytest_cache/
+.venv*/

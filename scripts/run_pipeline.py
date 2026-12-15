@@ -213,6 +213,14 @@ def run_pipeline():
         "main", skip=args.skip_figures
     )
 
+    # Cross-paper verification requires the sibling Paper 0 solver.
+    if (PROJECT_ROOT.parent / "TEP/scripts/steps/step_53_unified_profile.py").exists():
+        results["step_17_two_branch_response"] = run_step(
+            "step_17_two_branch_response", steps_dir / "step_17_two_branch_response.py", "main"
+        )
+    else:
+        print_status("Step 17 requires sibling TEP checkout for the master operator", "WARNING")
+
     total_elapsed = time.time() - t0
     save_pipeline_summary(results, total_elapsed)
 

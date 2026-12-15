@@ -23,12 +23,12 @@
         "Jupiter"
       ],
       "log_veq_vs_log_uT_slope": 0.8027371057532626,
-      "log_veq_vs_log_uT_R2": 0.9796835047350314,
+      "log_veq_vs_log_uT_R2": 0.9796835047350312,
       "log_veq_vs_log_uT_p": 0.0001558453658553694,
       "spearman_rho": 1.0,
       "log_J_vs_log_M_slope": 1.8866780328660457,
-      "log_J_vs_log_M_R2": 0.9966200578585089,
-      "log_J_vs_log_M_p": 4.288839088134828e-06
+      "log_J_vs_log_M_R2": 0.9966200578585085,
+      "log_J_vs_log_M_p": 4.2888390881370786e-06
     },
     "ambient_4_velocity_match": {
       "names": [
@@ -321,11 +321,13 @@
           "titan_migration_rate_m_per_yr": 0.113,
           "titan_migration_timescale_Gyr": 10.81,
           "saturn_spin_perturbation_pct_per_Gyr": 0.1219,
-          "universal_tep_satellite_expansion_law": {
+          "historical_imposed_differential_drift_scenarios": {
+            "status": "UNSUPPORTED_LAPSE_DRIVER",
+            "scope": "Conditional calculations with an imposed differential drift. Paper 0 Step 90 finds negligible direct lapse detuning in the static Earth control.",
             "t_H_Gyr": 13.97,
             "t_mig_TEP_3_over_4_tH_Gyr": 10.48,
             "t_mig_linear_1H0_3_over_2_tH_Gyr": 20.95,
-            "metric_lapse_derivation": "In an ambient-branch planet (M < M_cap) with an interior saturation core boundary at R_T(M) < R_p coupled to an exterior orbit a >> R_T (an inhomogeneous two-zone geometry where differential drift between R_T and a cannot be removed by a homogeneous time redefinition d tau = A(t) dt), the cosmological lapse/mode drift |d ln(omega_mode)/dt| = |d ln|g_00|/dt| = 2 H0 = 4 g_t / c paces the non-axisymmetric resonance-locked spin-to-orbit tidal torque Gamma_mode = -d Phi_mode/d phi = dL_orb/dt = -dJ_p/dt (Fuller et al. 2016; Lainey et al. 2020), yielding da/dt / a = +(2/3)|d ln(omega_mode)/dt| = +(4/3) H0 = 8 g_t / (3 c) = (10.48 Gyr)^(-1), dL_orb/L_orb = +(2/3) H0 dt = -dJ_p/L_orb, d ln|E_orb|/dt = -(4/3) H0 (signed dE_orb/|E_orb| = +(4/3) H0 dt), and <de/dt>_sec = 0.",
+            "imposed_rate": "The Kepler estimate gives da/dt / a = (2/3) |d ln omega_mode/dt| if the mode is locked and the central gravitational parameter is fixed. The historical comparison imposed 2 H0 or H0 as the relative frequency drift.",
             "earth_moon_LLR_obs_da_dt_cm_yr": 3.82,
             "earth_moon_TEP_pred_da_dt_cm_yr": 3.67,
             "earth_moon_residual_oceanic_tide_da_dt_cm_yr": 0.15,
@@ -339,7 +341,7 @@
             "saturn_titan_Cassini_obs_Q": "124 +- 22",
             "saturn_titan_TEP_pred_Q": 119.4,
             "saturn_titan_linear_1H0_pred_Q": 238.8,
-            "jupiter_soliton_branch_positive_control": "Jupiter (M = 317.8 M_earth > M_cap = 194.2 M_earth) sits on the rigid soliton branch rather than the drifting ambient branch; correspondingly, its Galilean moons in the 4:2:1 Laplace resonance retain high near-classical Q_Jup = (3.56 +- 0.56)e4 (Lainey et al. 2009) rather than the rapid ~10.5 Gyr ambient-branch expansion observed at Earth (Q ~ 12) and Saturn (Q_Titan = 124 +- 22).",
+            "jupiter_tidal_context": "The Galilean system has Q_Jup = (3.56 +- 0.56)e4 (Lainey et al. 2009).",
             "saturn_6_moon_apparent_Q_spectrum": {
               "Mimas": {
                 "a_orb_km": 185539.0,
@@ -391,7 +393,7 @@
               }
             }
           },
-          "assessment": "Even under resonance-locked Q_eff = 124 +- 22 (Lainey et al. 2020), Titan transfers < ~0.6% of Saturn's spin angular momentum over Solar-System age \u2014 and its fractional orbital expansion rate da/dt / a = (10.81 +- 1.91 Gyr)^(-1) matches both Earth's Moon (10.06 Gyr) and the zero-parameter TEP cosmological drift law da/dt / a = (4/3) H0 = 8 g_t / (3 c) = (10.48 Gyr)^(-1), which simultaneously reproduces the 50x apparent-Q variation across all six measured Saturnian moons."
+          "assessment": "The present Titan torque perturbs Saturn's spin by less than about 0.6% over the Solar System age if held constant. The measured recession is consistent with tidal resonance locking."
         },
         "decoupled_outer_moons_soliton_branch_and_ring_shell_audit": {
           "outer_3_decoupled_moons": {

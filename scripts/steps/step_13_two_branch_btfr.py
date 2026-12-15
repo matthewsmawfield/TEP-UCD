@@ -41,6 +41,7 @@ MSUN = 1.989e30
 KMS = 1e3
 KPC = 3.086e19
 UPS_D, UPS_B = 0.5, 0.7
+UPS_D_BRANCHES = (0.5, 0.35)      # canonical + low-MLR branch (issues.md #113)
 HI_FAC = 1.33
 A_EFF = 4.0 * SQRT2 * G_T / K
 
@@ -100,22 +101,28 @@ def parse_table2(path):
     return rows
 
 
-def main():
-    t1 = parse_table1(REPO / "Table1.mrt")
-    t2 = parse_table2(REPO / "Table2.mrt")
+def outer_edge_branch(t1, t2, ups_d):
+    """Exact-flux-law outer-edge prediction at disk MLR ups_d.
 
-    outer_vobs, outer_vpred, outer_vpred_coupled, outer_vpred_quad, outer_gN, names = [], [], [], [], [], []
+    Returns per-variant dicts with BOTH aggregations (issues.md #113):
+    per_galaxy (PRIMARY: the last three outer points are first averaged
+    to one log-residual per galaxy, so the independent unit is the
+    galaxy) and point_pooled (SECONDARY diagnostic over all outer
+    points, whose intra-galaxy values are correlated)."""
+    per_gal = {v: {} for v in ("coupled_additive", "quadrature", "uncoupled")}
+    pool = {v: [] for v in per_gal}
+    gN_all = []
     for name, t1row in t1.items():
         curve = t2.get(name)
         if not curve or t1row["Vflat"] <= 0:
             continue
         arr = np.array(curve)
-        # outer edge: last 3 valid points
         tail = arr[-3:]
+        logs = {v: [] for v in per_gal}
         for R, Vo, eV, Vg, Vd, Vb in tail:
             if R <= 0 or Vo <= 0:
                 continue
-            vbar2 = (abs(Vg) * Vg + UPS_D * abs(Vd) * Vd
+            vbar2 = (abs(Vg) * Vg + ups_d * abs(Vd) * Vd
                      + UPS_B * abs(Vb) * Vb)
             if vbar2 <= 0:
                 continue
@@ -124,43 +131,60 @@ def main():
             ap = gp - gN
             gp_coupled = 0.5 * gN + np.sqrt((0.5 * gN) ** 2 + gN * A_EFF)
             gp_quad = np.hypot(gN, ap)
-            vp = np.sqrt(gp * R * KPC) / KMS
-            vp_coupled = np.sqrt(gp_coupled * R * KPC) / KMS
-            vp_quad = np.sqrt(gp_quad * R * KPC) / KMS
-            outer_vobs.append(Vo); outer_vpred.append(vp)
-            outer_vpred_coupled.append(vp_coupled)
-            outer_vpred_quad.append(vp_quad)
-            outer_gN.append(gN / G_T); names.append(name)
+            preds = {"uncoupled": np.sqrt(gp * R * KPC) / KMS,
+                     "coupled_additive": np.sqrt(gp_coupled * R * KPC) / KMS,
+                     "quadrature": np.sqrt(gp_quad * R * KPC) / KMS}
+            for v, vp in preds.items():
+                lr = np.log10(Vo / vp)
+                logs[v].append(lr)
+                pool[v].append(lr)
+            gN_all.append(gN / G_T)
+        for v in per_gal:
+            if logs[v]:
+                per_gal[v][name] = float(np.mean(logs[v]))
 
-    outer_vobs = np.array(outer_vobs)
-    outer_vpred = np.array(outer_vpred)
-    outer_vpred_coupled = np.array(outer_vpred_coupled)
-    outer_vpred_quad = np.array(outer_vpred_quad)
-    ratio_coupled = outer_vobs / outer_vpred_coupled
-    logres_coupled = np.log10(ratio_coupled)
-    outer_gN = np.array(outer_gN)
-    ratio = outer_vobs / outer_vpred
-    logres = np.log10(ratio)
-    ratio_quad = outer_vobs / outer_vpred_quad
-    logres_quad = np.log10(ratio_quad)
+    def stats(logres_arr, ratios_from_log=True):
+        lr = np.asarray(logres_arr, dtype=float)
+        return {
+            "median_vobs_over_vpred": float(10.0 ** np.median(lr)),
+            "median_log10_resid": float(np.median(lr)),
+            "rms_log10_resid": float(np.sqrt(np.mean(lr ** 2))),
+            "n": int(lr.size),
+        }
+
+    branch = {}
+    for v in per_gal:
+        branch[v] = {
+            "per_galaxy": stats(list(per_gal[v].values())),
+            "point_pooled": stats(pool[v]),
+        }
+    branch["n_galaxies"] = len(per_gal["coupled_additive"])
+    branch["n_points"] = len(pool["coupled_additive"])
+    branch["median_gN_over_gt"] = float(np.median(gN_all))
+    return branch
+
+
+def main():
+    t1 = parse_table1(REPO / "Table1.mrt")
+    t2 = parse_table2(REPO / "Table2.mrt")
+
+    branches = {f"ups_d_{ud:.2f}": outer_edge_branch(t1, t2, ud)
+                for ud in UPS_D_BRANCHES}
+    canonical = branches[f"ups_d_{UPS_D:.2f}"]
 
     out = {"step": "btfr_two_branch", "k": K, "g_t": G_T,
            "a_eff_ms2": float(A_EFF), "a_eff_over_g_t":
                float(A_EFF / G_T),
-           "ups": [UPS_D, UPS_B], "hi_factor": HI_FAC,
-           "outer_edge": {
-            "median_vobs_over_vpred_coupled_additive": float(np.median(ratio_coupled)),
-            "median_log10_resid_coupled_additive": float(np.median(logres_coupled)),
-            "rms_log10_resid_coupled_additive": float(np.sqrt(np.mean(logres_coupled ** 2))),
-               "n_points": int(len(ratio)),
-               "n_galaxies": int(len(set(names))),
-               "median_vobs_over_vpred_quadrature": float(np.median(ratio_quad)),
-               "median_log10_resid_quadrature": float(np.median(logres_quad)),
-               "rms_log10_resid_quadrature": float(np.sqrt(np.mean(logres_quad ** 2))),
-               "median_vobs_over_vpred": float(np.median(ratio)),
-               "median_log10_resid": float(np.median(logres)),
-               "rms_log10_resid": float(np.sqrt(np.mean(logres ** 2))),
-               "median_gN_over_gt": float(np.median(outer_gN))}}
+           "ups": [UPS_D, UPS_B], "ups_d_branches": list(UPS_D_BRANCHES),
+           "hi_factor": HI_FAC,
+           "statistic_definitions": {
+               "median_vobs_over_vpred": "median of the outer-edge observed/predicted velocity ratio; a normalization-bias statistic, NOT a coefficient of determination",
+               "rms_log10_resid": "root-mean-square log10(v_obs/v_pred) residual in dex",
+               "per_galaxy": "PRIMARY aggregation: last three outer points averaged to one log-residual per galaxy; the galaxy is the independent unit",
+               "point_pooled": "SECONDARY diagnostic: all outer points pooled; intra-galaxy points are correlated",
+           },
+           "outer_edge": canonical,
+           "outer_edge_mlr_branches": branches}
 
     # B. asymptotic BTFR on Table-1 Vflat
     Mb, vo, evo, inc_arr, q_arr = [], [], [], [], []
@@ -215,6 +239,26 @@ def main():
     V_quad_grid = np.sqrt(g_quad_grid * R_out_grid)
     s_tep_add, _ = np.polyfit(np.log10(V_add_grid), np.log10(M_grid / MSUN), 1)
     s_tep_quad, _ = np.polyfit(np.log10(V_quad_grid), np.log10(M_grid / MSUN), 1)
+
+    # Real BTFR coefficient of determination (issues.md #113): Pearson r^2
+    # and Spearman rho^2 of log10 M_b vs log10 V_flat under stated cuts.
+    from scipy.stats import pearsonr, spearmanr
+
+    def r2_block(mask, label):
+        x, y = lx[mask], ly[mask]
+        r_p, _ = pearsonr(x, y)
+        r_s, _ = spearmanr(x, y)
+        return {"label": label,
+                "n": int(mask.sum()),
+                "pearson_r2": float(r_p ** 2),
+                "spearman_rho2": float(r_s ** 2)}
+
+    out["btfr_correlation"] = {
+        "definition": "coefficient of determination of log10(M_b/Msun) vs log10(V_flat) with the Lelli+2016 Table-1 mass convention (Ups_d=0.5, 1.33 M_HI); velocity-error and distance covariance and intrinsic scatter not included in r^2 itself",
+        "all": r2_block(np.ones(len(vo), dtype=bool), "all galaxies"),
+        "quality_filtered_Q_le_2_inc_ge_30": r2_block(clean_mask, "Q<=2, inc>=30 deg (Lelli+2016 quality cut)"),
+        "high_quality_Q_eq_1_inc_ge_30": r2_block(q1_mask, "Q==1, inc>=30 deg"),
+    }
 
     out["asymptotic"] = {
         "n": int(len(vo)),

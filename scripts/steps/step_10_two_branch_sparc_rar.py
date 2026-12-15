@@ -166,15 +166,22 @@ logresid_tb_quad = np.log10(g_obs / pred_tb_quad)
 logresid_bl = np.log10(g_obs / pred_bl)
 
 
-# Exact coupled-gradient additive closure (Paper 0 §7; Paper 22 §6):
-# In the causal matter metric tilde_g_munu, the dielectric flux equation acts on the coupled gradient
-# a_phi * (a_phi + g_N) = g_N * a_eff -> a_phi = sqrt((g_N/2)^2 + g_N * a_eff) - g_N/2:
+# Low-gradient simple-interpolating comparator a_phi * (a_phi + g_N) = g_N * a_eff:
+# Strictly valid ONLY in the galactic low-gradient regime (q = g_N/g_t <= 1, xi << xi_* = 64)
+# because omitting the +2*xi k-mouflage term would leave a constant a_phi -> a_eff = 1.2e-10 m/s^2
+# plateau at Solar-System accelerations (excluded by Saturn ephemerides by 240x, whereas Paper 0's
+# exact two-branch cubic ubar * P_,X(ubar^2/2) = g_N/g_t engages +2*xi and suppresses Saturn's
+# nested orbital anomaly to 2.93e-15 m/s^2 << 5e-13 m/s^2):
 pred_tb_coupled = 0.5 * g_bar + np.sqrt((0.5 * g_bar) ** 2 + g_bar * A0)
 logresid_tb_coupled = np.log10(g_obs / pred_tb_coupled)
 
 OUT["rar_prediction"] = {
     "n_points": NPTS,
-    "primary_force_law": "g_obs = g_N + a_phi (action-derived additive force law from L_pp = -mc sqrt(-g_tilde_munu dx^mu dx^nu))",
+    "primary_force_law": "g_obs = g_N * (1 + 2 * beta_A^2 * y_tb) with exact two-branch cubic (k/sqrt2)*q*y_tb^2 + q^2*y_tb^3 = 1 (Paper 0 §7)",
+    "low_gradient_interpolating_comparator_note": (
+        "a_phi*(a_phi + g_N) = g_N*a_eff omits the +2*xi k-mouflage branch and is retained strictly "
+        "as a low-acceleration (q <= 1) galactic interpolating comparator, not a Solar-System law"
+    ),
     "zero_gradient_regulator_eps_reg": EPS_REG,
     "calibration_provenance": "k_star = 4 sqrt(2) g_t / a_0 = 16.03 calibrated to empirical scale a_0 = 1.2e-10 m/s^2 (not an independent prediction of a_0)",
     "rms_log10_resid_coupled_gradient_additive": float(np.sqrt(np.mean(logresid_tb_coupled**2))),
@@ -401,11 +408,16 @@ def PX_qcoef(xi, c1, k=K_STAR):
 
 
 def g_obs_curve_ambient(gN, u_amb, k=K_STAR):
+    """Physical External Field Effect (EFE) in the two-branch kinetic sector:
+    an external cosmic-web / host-group ambient gradient u_amb has zero net
+    monopole pull around a circular disk orbit and enters through the nonlinear
+    kinetic stiffness P_,X((ubar^2 + u_amb^2)/2) * ubar = g_N / g_t."""
     gN = np.asarray(gN, dtype=float)
     out = np.empty_like(gN)
+    u_amb2 = float(u_amb) ** 2
     for i, g in enumerate(gN.flat):
-        u = ubar_solve(g / g_t, lambda xi: PX_two_branch(xi, k))
-        out.flat[i] = g + 2.0 * BETA2 * g_t * (u + u_amb)
+        u = ubar_solve(g / g_t, lambda xi: PX_two_branch(xi + 0.5 * u_amb2, k))
+        out.flat[i] = g + 2.0 * BETA2 * g_t * u
     return out
 
 
@@ -466,11 +478,12 @@ for ua in [0.0, 0.02, 0.05, 0.1, 0.2, 0.3]:
         "median_log10_resid_deep": float(np.median(lra_deep)),
     })
 OUT["ambient_field_scan"] = {
-    "model": "g_obs = g_N + 2 g_t (ubar_solve(y) + u_amb)",
+    "model": "EFE stiffness closure: P_,X((ubar^2 + u_amb^2)/2) * ubar = g_N / g_t, g_obs = g_N + 2 g_t ubar",
     "scan": amb_scan,
-    "note": ("positive u_amb raises the predicted curve; since the "
-             "transition residual is already negative (obs below pred), "
-             "the scan bounds the ambient shear allowed by SPARC"),
+    "note": ("ambient cosmic-web shear u_amb increases nonlinear kinetic stiffness P_,X without adding "
+             "a spurious inward radial monopole force; small u_amb ~ 0.02-0.05 gently damps the "
+             "mid-range transition overshoot while u_amb >= 0.1 suppresses the deep low-g tail, "
+             "bounding the average ambient shear across isolated SPARC disks to u_amb <= 0.05."),
 }
 
 # (c) disk mass-to-light scan

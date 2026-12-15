@@ -1,11 +1,13 @@
-"""Step 16: Unscreened-Planet Interior Solve — Saturn (and Jupiter cross-check).
+"""Comparison calculation only. Step 17 evaluates the master two-branch response.
+
+Step 16: Unscreened-Planet Interior Solve — Saturn (and Jupiter cross-check).
 
 The corpus's nonlinear 1-D spherical Picard solve (Step 14) was executed only
 for Earth (S = 0.651, PREM). Saturn is the least-screened major planet
 (S = 0.314) and the only body with seismically measured interior clocks
 (C-ring kronoseismology 10h33m38s, Mankovich et al. 2019; PV frame 10h34m13s,
 Read et al. 2009; drifting SKR 10.6-10.8 hr). This step solves the same
-damped Picard two-branch operator nabla.(P_,X nabla u) = m^2 u on a Lane-Emden
+damped Picard comparison operator nabla.(P_,X nabla u) = m^2 u on a Lane-Emden
 polytropic interior normalized to each planet's measured mass, volumetric
 radius, and moment-of-inertia factor, and reports:
 
@@ -31,6 +33,9 @@ import matplotlib.pyplot as plt
 from scipy.linalg import solve_banded
 from scipy.integrate import solve_ivp
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from interior_inputs import lane_emden_density, raw_planets
+
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts"))
 from utils.logger import print_status  # noqa: E402
@@ -48,33 +53,8 @@ def r_t_km_from_mass(M_kg):
     return float(((3.0 * M_kg) / (4.0 * np.pi * RHO_T_SI)) ** (1.0 / 3.0) / 1e3)
 
 
-def lane_emden_density(n_eff, R_km, M_kg, N=4000):
-    """Return rho(r) [g/cm^3] on an N-point radius grid [km] for a polytrope
-    of index n_eff normalized to total mass M_kg within radius R_km."""
-    def rhs(xi, y):
-        th, dth = y
-        return [dth, 0.0 if th <= 0 else -(th ** n_eff) - (2.0 / xi) * dth]
-    def ev(xi, y):
-        return y[0]
-    ev.terminal = True
-    ev.direction = -1
-    xi0 = 1e-5
-    sol = solve_ivp(rhs, [xi0, 30.0], [1.0 - xi0**2 / 6.0, -xi0 / 3.0],
-                    events=ev, max_step=0.01, rtol=1e-10, atol=1e-12)
-    xi1 = float(sol.t[-1])
-    r = np.linspace(0.0, R_km, N)
-    x = np.clip(r / R_km * xi1, xi0, xi1 * 0.999999)
-    th = np.interp(x, sol.t, np.maximum(sol.y[0], 0.0))
-    rho_prof = th ** n_eff
-    rho_prof[x > sol.t[-1]] = 0.0
-    # normalize so 4 pi int rho r^2 dr = M
-    m_int = 4.0 * np.pi * np.trapezoid(rho_prof * (r * 1e3) ** 2, r * 1e3)
-    rho_c = M_kg / m_int  # kg/m^3
-    return r, rho_prof * rho_c / 1e3  # g/cm^3
-
-
 def solve_nl_interior(R_phys_km, rho_r_km, rho_g_cm3, N_g=1600, n_it=200, om=0.35):
-    """Damped Picard solve of the nonlinear two-branch operator on a planet's
+    """Damped Picard solve of the reduced comparison operator on a planet's
     density profile. Constants follow the Step-14 PREM normalization:
     ueq = 6.881e-9 (rho/rho_T)^(1/3); m^2 = (rho/rho_T)^(2/3)/lam_c^2 inside,
     vacuum 1/lam_vac^2 outside; stiffness w = 1 + 0.35 sqrt(xi) + 0.15 xi."""
@@ -113,16 +93,6 @@ def solve_nl_interior(R_phys_km, rho_r_km, rho_g_cm3, N_g=1600, n_it=200, om=0.3
 
 
 def main():
-    raw_planets = [
-        # (name, M_kg, R_vol_km, R_eq_km, n_eff, k_moi, extra_marks_frac)
-        ("Saturn",          5.6834e26, 58232.0, 60268.0, 1.375, 0.2181, {"diffuse_core_outer_0.6R": 0.6, "wind_decay_base_0.825R": 0.825}),
-        ("Jupiter",         1.89813e27,69911.0, 71492.0, 0.979, 0.26393,{"dilute_core_0.45R": 0.45, "wind_decay_base_0.95R": 0.95}),
-        ("Uranus",          8.6810e25, 25362.0, 25559.0, 1.313, 0.225,  {}),
-        ("Neptune",         1.02413e26,24622.0, 24764.0, 1.181, 0.240,  {}),
-        ("Earth_polytrope", 5.9722e24,  6371.0,  6378.1, 0.465, 0.3307, {}),
-        ("Venus",           4.8673e24,  6051.8,  6051.8, 0.470, 0.330,  {}),
-        ("Mercury",         3.3011e23,  2439.7,  2439.7, 0.357, 0.346,  {}),
-    ]
     planets = {}
     for nm, m_kg, r_vol, r_eq, n_e, k_m, m_fracs in raw_planets:
         rt_k = r_t_km_from_mass(m_kg)
@@ -174,7 +144,7 @@ def main():
         ax.legend(fontsize=8)
         ax.set_ylim(bottom=0)
 
-    fig.suptitle("Unscreened-Planet Interior Field Solve (Step 16): nonlinear two-branch Picard BVP")
+    fig.suptitle("Planetary interior profiles (Step 16): reduced Picard comparison")
     fig.tight_layout()
     fpath = REPO / "results" / "figures" / "figure_12_saturn_interior.png"
     fig.savefig(fpath, dpi=300)
@@ -322,9 +292,11 @@ def main():
                "interior temporal structure concentrates. Compare R_grad/R_T between Saturn "
                "(S=0.314, ambient branch) and Jupiter (S=0.405, soliton branch).")}
     opath = REPO / "results" / "outputs" / "step_16_saturn_interior.json"
+    out["interior_scope"] = "Reduced Picard comparison only for the interior. Step 17 supplies the two-branch solution. Ring geometry is independent."
     opath.write_text(json.dumps(out, indent=2))
     print_status(f"Saved numerical outputs to {opath}", "SUCCESS")
     print(json.dumps(results, indent=2))
+    return opath
 
 
 if __name__ == "__main__":

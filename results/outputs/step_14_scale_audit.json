@@ -71,8 +71,10 @@
         4.14,
         7.18
       ],
-      "isolated_tep_sigma_los_km_s": 19.11,
-      "ngc1052_efe_screened_tep_sigma_los_km_s": 8.91,
+      "isolated_tep_sigma_los_km_s": 19.1,
+      "ngc1052_efe_screened_tep_exact_cubic_sigma_los_km_s": 9.89,
+      "ngc1052_efe_screened_lowg_interpolating_sigma_los_km_s": 8.91,
+      "ngc1052_efe_screened_tep_sigma_los_km_s": 9.89,
       "observed_df2_sigma_los_km_s": 8.5
     }
   },
@@ -86,17 +88,17 @@
     "R_T_earth_km": 4146.360558419803,
     "ratio_centroid_over_R_T": 1.1757022378186046,
     "effective_compton_at_transition_km": 7807.857803064519,
-    "predicted_surface_covariance_L_c_km": 4010.244085759501,
+    "predicted_surface_covariance_L_c_km": 4010.2440851209226,
     "observed_gnss_L_c_km": 4200.0,
-    "fractional_agreement_vs_gnss": -0.045179979581071165,
-    "exponential_fit_r2": 0.926899809331182,
+    "fractional_agreement_vs_gnss": -0.04517997973311367,
+    "exponential_fit_r2": 0.9268998093311892,
     "full_volume_yukawa_integral": {
-      "two_param_L_c_vol_km": 3043.833863533689,
-      "two_param_amplitude_A": 1.125255374587441,
-      "two_param_R2": 0.9851601755316398,
-      "one_param_anchored_L_c_vol_km": 3212.941382701969,
-      "one_param_anchored_R2": 0.9814479891194529,
-      "nonlinear_two_branch_picard_bvp_convergence_audit": {
+      "two_param_L_c_vol_km": 3043.833863440115,
+      "two_param_amplitude_A": 1.1252553745799263,
+      "two_param_R2": 0.9851601755316606,
+      "one_param_anchored_L_c_vol_km": 3212.9413834322263,
+      "one_param_anchored_R2": 0.9814479891195012,
+      "reduced_picard_comparison": {
         "damping_omega": 0.35,
         "n_iterations": 100,
         "final_relative_iterate_change_Linf": 2.67e-14,
@@ -105,8 +107,8 @@
         "grid_doubling_1200_to_2400_shift_km": 3.7,
         "grid_doubling_shift_pct": 0.0768,
         "initial_guess_invariance_max_diff_km": 8.82e-11,
-        "projected_surface_Lc_nonlinear_km": 3956.8,
-        "full_volume_Lc_nonlinear_km": 3170.1,
+        "centroid_rescaled_shell_km": 3956.8,
+        "centroid_rescaled_volume_km": 3170.1,
         "sidereal_diurnal_carrier_uHz": 11.61,
         "constellation_orbital_carriers_uHz": {
           "GPS_11p97hr": 23.21,
@@ -115,8 +117,11 @@
         },
         "conformal_clock_modulation_delta_y_rms": 6.95e-15,
         "diurnal_timing_residual_rms_ns": 0.1,
-        "screened_temporal_shear_acceleration_ratio_earth_surface": 1.22e-11,
-        "screened_temporal_shear_acceleration_ratio_1AU": 2.02e-08,
+        "screened_temporal_shear_acceleration_ratio_earth_surface": 2.4e-21,
+        "screened_temporal_shear_acceleration_ratio_earth_surface_single_vertex": 2.12e-07,
+        "screened_temporal_shear_acceleration_ratio_1AU": 6.3e-15,
+        "screened_temporal_shear_acceleration_ratio_1AU_single_vertex": 2.93e-05,
+        "screened_saturn_nested_acceleration_ms2": 2.93e-15,
         "sfr_weighted_spiral_bbh_host_eps_prediction": {
           "mean": 0.236,
           "std": 0.054,
@@ -139,53 +144,53 @@
     "rhoT_sensitivity_scan": {
       "rhoT_5_g_cm3": {
         "R_T_earth_km": 6581.937112275045,
-        "fixed_quartic_lambda_L_c_km": 4010.244085759501,
+        "fixed_quartic_lambda_L_c_km": 4010.2440851209226,
         "rhoT_scaled_compton_km": 12394.201690202732,
-        "rhoT_scaled_compton_L_c_km": 4105.429900618278,
+        "rhoT_scaled_compton_L_c_km": 4105.4298955122895,
         "exact_3d_yukawa_convolution_lam_earth_km": 6044.672936060844,
-        "exact_3d_yukawa_convolution_L_c_km": 6329.127956202958,
-        "saturation_core_kernel_L_c_km": 6900.598890200272
+        "exact_3d_yukawa_convolution_L_c_km": 6329.127955429764,
+        "saturation_core_kernel_L_c_km": 6900.598889834142
       },
       "rhoT_20_g_cm3": {
         "R_T_earth_km": 4146.360558419803,
-        "fixed_quartic_lambda_L_c_km": 4010.244085759501,
+        "fixed_quartic_lambda_L_c_km": 4010.2440851209226,
         "rhoT_scaled_compton_km": 7807.857803064519,
-        "rhoT_scaled_compton_L_c_km": 4010.2322901871657,
+        "rhoT_scaled_compton_L_c_km": 4010.2322925680146,
         "exact_3d_yukawa_convolution_lam_earth_km": 3807.9053359364525,
-        "exact_3d_yukawa_convolution_L_c_km": 3951.204622139999,
-        "saturation_core_kernel_L_c_km": 4310.769719581927
+        "exact_3d_yukawa_convolution_L_c_km": 3951.2046226582415,
+        "saturation_core_kernel_L_c_km": 4310.7697195294595
       },
       "rhoT_50_g_cm3": {
         "R_T_earth_km": 3055.0645803877396,
-        "fixed_quartic_lambda_L_c_km": 4010.244085759501,
+        "fixed_quartic_lambda_L_c_km": 4010.2440851209226,
         "rhoT_scaled_compton_km": 5752.878816678964,
-        "rhoT_scaled_compton_L_c_km": 3904.3658961159304,
+        "rhoT_scaled_compton_L_c_km": 3904.365893254908,
         "exact_3d_yukawa_convolution_lam_earth_km": 2805.6886402861387,
-        "exact_3d_yukawa_convolution_L_c_km": 2888.1528932381243,
-        "saturation_core_kernel_L_c_km": 3152.2977754581157
+        "exact_3d_yukawa_convolution_L_c_km": 2888.1528930712952,
+        "saturation_core_kernel_L_c_km": 3152.2977753658565
       },
       "rhoT_200_g_cm3": {
         "R_T_earth_km": 1924.5700868093802,
-        "fixed_quartic_lambda_L_c_km": 4010.244085759501,
+        "fixed_quartic_lambda_L_c_km": 4010.2440851209226,
         "rhoT_scaled_compton_km": 3624.086559314068,
-        "rhoT_scaled_compton_L_c_km": 3649.5131816309918,
+        "rhoT_scaled_compton_L_c_km": 3649.5131771935157,
         "exact_3d_yukawa_convolution_lam_earth_km": 1767.4730886737157,
-        "exact_3d_yukawa_convolution_L_c_km": 1795.792888149141,
-        "saturation_core_kernel_L_c_km": 1959.8304575430489
+        "exact_3d_yukawa_convolution_L_c_km": 1795.7928880894126,
+        "saturation_core_kernel_L_c_km": 1959.8304575240122
       }
     },
     "baseline_window_sensitivity_scan": {
       "d_200_to_6000_km": {
-        "L_c_prem_km": 3290.2419565375776,
-        "amplitude_A": 1.27016825512114
+        "L_c_prem_km": 3290.2419531006262,
+        "amplitude_A": 1.2701682557710727
       },
       "d_200_to_8000_km": {
-        "L_c_prem_km": 4010.2322901871657,
-        "amplitude_A": 1.2524520215766781
+        "L_c_prem_km": 4010.2322925680146,
+        "amplitude_A": 1.2524520212407781
       },
       "d_200_to_10000_km": {
-        "L_c_prem_km": 4594.680190837803,
-        "amplitude_A": 1.2385795281209082
+        "L_c_prem_km": 4594.6801892987105,
+        "amplitude_A": 1.2385795282134964
       }
     }
   },
@@ -211,8 +216,10 @@
     },
     "gps_single_constellation_mean_km": 4066.1333333333337,
     "multi_gnss_combined_mean_km": 2140.75,
-    "multi_gnss_isb_compression_factor": 1.8993966289073145,
-    "debiased_mgex_pooled_scale_km": 3535.9167643738565,
+    "cross_mode_ratio_of_unpaired_mode_means": 1.8993966289073145,
+    "legacy_constant_factor_mgex_scale_km_not_a_valid_inverse": 3535.9167643738565,
+    "constant_factor_inverse_valid": false,
+    "inverse_caveat": "These are heterogeneous, unpaired mode means, not a matched transfer function. The injection grid below is scale-dependent, so their ratio is an offset diagnostic only and must not be used to assign a unique full-band-equivalent MGEX scale.",
     "real_cddis_rinex3_single_constellation_reprocessing_2023_4q": {
       "rtklib_pntpos_clk_column_fix": "In RTKLIB pntpos.c/rtkpos.c ($CLK record), dtr[0] (col 5) is GPS receiver clock (constrained to 0.0 when GPS is absent), dtr[1] (col 6) is GLONASS clock, and dtr[2] (col 7) is Galileo clock. Reading the constellation-matched $CLK column recovers 192-197 valid station-days across all 4 quarters of 2023 (DOY 010, 100, 190, 280; 3,706-3,927 station pairs per constellation).",
       "constellation_results": {
@@ -640,71 +647,72 @@
       "n_stations": 120,
       "n_epochs_per_trial": 400,
       "injected_L_c_true_km": 4200.0,
-      "gps_only_1const_recovered_L_c_mean_km": 4036.257733312531,
-      "gps_only_1const_recovered_L_c_std_km": 113.10993024923914,
+      "gps_only_1const_recovered_L_c_mean_km": 4036.2577328873435,
+      "gps_only_1const_recovered_L_c_std_km": 113.10992951486077,
       "gps_only_1const_mean_R2": 0.9993485012200958,
-      "multi_gnss_4const_isb_recovered_L_c_mean_km": 2276.666374015488,
-      "multi_gnss_4const_isb_recovered_L_c_std_km": 46.947117005356134,
-      "multi_gnss_4const_isb_mean_R2": 0.9939363592030176,
-      "forward_simulated_compression_ratio_mean": 1.773579571014524,
-      "forward_simulated_compression_ratio_std": 0.060028570110510965,
+      "multi_gnss_4const_isb_recovered_L_c_mean_km": 2276.666374201702,
+      "multi_gnss_4const_isb_recovered_L_c_std_km": 46.94711684623691,
+      "multi_gnss_4const_isb_mean_R2": 0.9939363592030175,
+      "forward_simulated_compression_ratio_mean": 1.7735795706705195,
+      "forward_simulated_compression_ratio_std": 0.060028569572206175,
       "white_noise_null_gps_only_mean_abs_corr": 0.009264424756358603,
       "white_noise_null_gps_only_max_abs_corr": 0.024462468818268874,
       "correlated_orbital_datum_null_gps_only": {
         "n_trials": 50,
         "injected_signal": "Rank-3 satellite-orbit/geocenter dipole cos(d/R_E) + reference-clock datum common mode (zero TEP exponential)",
-        "recovered_exp_fit_L_c_mean_km": 24875.649168148473,
-        "recovered_exp_fit_L_c_std_km": 73.13772850588285,
+        "recovered_exp_fit_L_c_mean_km": 24875.649159648674,
+        "recovered_exp_fit_L_c_std_km": 73.13774122834762,
         "short_range_curvature_d2C_dd2_Mm_minus2": -0.024357498737506214,
         "verdict": "Concave-down dipole curvature (d2C/dd2 < 0 vs > 0 for exponential) drives unconstrained exponential fit to upper bound (~24,900 km); GPS-only processing does not manufacture a 4,200 km scale from correlated orbital/datum errors."
       },
       "scale_grid_injection_recovery": {
         "L_true_1000_km": {
-          "gps_only_recovered_mean_km": 1018.6616094431698,
-          "gps_only_recovered_std_km": 29.07152309657546,
-          "mgex_isb_recovered_mean_km": 897.3914384871783,
-          "mgex_isb_recovered_std_km": 26.789090743509096,
-          "compression_ratio_mean": 1.135235744930245
+          "gps_only_recovered_mean_km": 1018.6616094696562,
+          "gps_only_recovered_std_km": 29.071523060590767,
+          "mgex_isb_recovered_mean_km": 897.3914381776909,
+          "mgex_isb_recovered_std_km": 26.789091109489917,
+          "compression_ratio_mean": 1.135235745370941
         },
         "L_true_2000_km": {
-          "gps_only_recovered_mean_km": 1974.9236801440327,
-          "gps_only_recovered_std_km": 41.184517778120416,
-          "mgex_isb_recovered_mean_km": 1520.728390793332,
-          "mgex_isb_recovered_std_km": 31.527379455484027,
-          "compression_ratio_mean": 1.2987643826937798
+          "gps_only_recovered_mean_km": 1974.9236801472696,
+          "gps_only_recovered_std_km": 41.184517698174105,
+          "mgex_isb_recovered_mean_km": 1520.7283902292331,
+          "mgex_isb_recovered_std_km": 31.527379525061622,
+          "compression_ratio_mean": 1.2987643831740026
         },
         "L_true_3000_km": {
-          "gps_only_recovered_mean_km": 2912.016999734361,
-          "gps_only_recovered_std_km": 69.40626446248076,
-          "mgex_isb_recovered_mean_km": 1949.200406421132,
-          "mgex_isb_recovered_std_km": 36.842568525779384,
-          "compression_ratio_mean": 1.49406376673925
+          "gps_only_recovered_mean_km": 2912.017000743485,
+          "gps_only_recovered_std_km": 69.40626394257082,
+          "mgex_isb_recovered_mean_km": 1949.2004071992958,
+          "mgex_isb_recovered_std_km": 36.84256846009489,
+          "compression_ratio_mean": 1.494063766666856
         },
         "L_true_4200_km": {
-          "gps_only_recovered_mean_km": 4059.5292512185088,
-          "gps_only_recovered_std_km": 126.14761429166592,
-          "mgex_isb_recovered_mean_km": 2276.6782392724126,
-          "mgex_isb_recovered_std_km": 50.01057057288073,
-          "compression_ratio_mean": 1.782998312666347
+          "gps_only_recovered_mean_km": 4059.529250415149,
+          "gps_only_recovered_std_km": 126.14761380952694,
+          "mgex_isb_recovered_mean_km": 2276.6782384820744,
+          "mgex_isb_recovered_std_km": 50.010571052621465,
+          "compression_ratio_mean": 1.7829983129593245
         },
         "L_true_6000_km": {
-          "gps_only_recovered_mean_km": 5720.944585107562,
-          "gps_only_recovered_std_km": 256.04685356929934,
-          "mgex_isb_recovered_mean_km": 2520.219604990756,
-          "mgex_isb_recovered_std_km": 51.75294710851218,
-          "compression_ratio_mean": 2.2704474409968562
+          "gps_only_recovered_mean_km": 5720.944587979235,
+          "gps_only_recovered_std_km": 256.04685525222794,
+          "mgex_isb_recovered_mean_km": 2520.2196048560077,
+          "mgex_isb_recovered_std_km": 51.7529476391734,
+          "compression_ratio_mean": 2.2704474422547096
         }
       },
       "isb_parameterization_sensitivity": {
-        "per_epoch_isb_recovered_L_c_mean_km": 2276.666374015488,
-        "per_epoch_isb_recovered_L_c_std_km": 46.947117005356134,
-        "per_epoch_isb_compression_ratio": 1.773579571014524,
-        "daily_constant_rotating_visibility_isb_recovered_L_c_mean_km": 2485.0525389700165,
-        "daily_constant_rotating_visibility_isb_recovered_L_c_std_km": 45.417926961675555,
-        "daily_constant_isb_compression_ratio": 1.6242142449774704,
+        "per_epoch_isb_recovered_L_c_mean_km": 2276.666374201702,
+        "per_epoch_isb_recovered_L_c_std_km": 46.94711684623691,
+        "per_epoch_isb_compression_ratio": 1.7735795706705195,
+        "daily_constant_rotating_visibility_isb_recovered_L_c_mean_km": 2485.05253840526,
+        "daily_constant_rotating_visibility_isb_recovered_L_c_std_km": 45.41792712072859,
+        "daily_constant_isb_compression_ratio": 1.6242142451754937,
         "note": "Per-epoch ISB projection yields 2,277 +- 47 km (1.77x compression, matching CNES/GRG 1,933 km), whereas daily-constant ISB with rotating constellation visibility yields 2,485 +- 45 km (1.62x compression, matching CODE matched-day MGEX 2,744 km). Both spatial ISB projection and wavenumber passband filtering describe the same removal of l=0,1 long-wavelength spherical-harmonic modes."
       }
     },
-    "statement": "Forward Monte Carlo injection of a single L_c = 4200 km station-clock correlation field into a 120-station global network shows that 1-constellation GPS-only global datum removal recovers L_c = 4036 +- 113 km (R^2 = 0.999, bias -3.9%; white-noise null returns |C(d)| = 0.009 +- 0.001 with no spurious scale), whereas 4-constellation multi-GNSS common-view ISB projection compresses the same injected field to L_c = 2277 +- 47 km (derived compression ratio 1.77 +- 0.06, matching the empirical 4066 / 2141 = 1.90x ratio)."
-  }
+    "statement": "Forward Monte Carlo injection of a single L_c = 4200 km station-clock correlation field into a 120-station global network shows that 1-constellation GPS-only global datum removal recovers L_c = 4036 +- 113 km (R^2 = 0.999, bias -3.9%; white-noise null returns |C(d)| = 0.009 +- 0.001 with no spurious scale), whereas 4-constellation multi-GNSS common-view ISB projection compresses the same injected field to L_c = 2277 +- 47 km (derived compression ratio 1.77 +- 0.06). The unpaired 4066 / 2141 = 1.90x cross-mode ratio is similar in magnitude but is not a validated inverse: the injection response varies with injected scale, so de-biasing requires scale-dependent forward inversion."
+  },
+  "interior_scope": "Unit-kinetic Yukawa and reduced Picard benchmarks. Picard lengths are centroid rescalings. Step 17 supplies the two-branch response."
 }

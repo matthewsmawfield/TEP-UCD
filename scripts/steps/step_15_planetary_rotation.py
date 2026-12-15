@@ -980,8 +980,7 @@ def main():
         },
     }
 
-    # (iv) Titan angular-momentum budget & Universal TEP Satellite Orbital Expansion Law
-    #      da/dt / a = (4/3) H0 = 8 g_t / (3 c) <=> t_mig^TEP = (3/4) t_H = 3 c / (8 g_t) = 10.48 Gyr:
+    # (iv) Titan angular-momentum budget and archived imposed-drift scenarios.
     M_titan_kg = 1.3452e23
     a_titan_m = 1.22187e9
     L_titan = float(M_titan_kg * np.sqrt(G * records["Saturn"]["M_kg"] * a_titan_m))
@@ -993,7 +992,8 @@ def main():
 
     t_H_s_val = float(c / (2.0 * g_t))
     t_H_gyr_val = float(t_H_s_val / (yr_s_val * 1e9))  # 13.97 Gyr
-    # Metric lapse g_00 = -A^2(phi) drift: |d ln(g_00)/dt| = 2 H0 => da/dt / a = (2/3)*2 H0 = (4/3) H0 => t_mig = (3/4) t_H = 10.48 Gyr
+    # Historical scenario inputs: impose 2 H0 (or H0) as a differential mode drift.
+    # Paper 0 Step 90 tests the lapse contribution from the existing action.
     # Linear clock A(phi) drift comparator: |d ln A/dt| = H0 => da/dt / a = (2/3) H0 => t_mig_1H0 = (3/2) t_H = 20.95 Gyr
     t_mig_tep_s = 0.75 * t_H_s_val
     t_mig_tep_gyr = 0.75 * t_H_gyr_val  # 10.48 Gyr (metric lapse A^2)
@@ -1347,11 +1347,13 @@ def main():
                         "titan_migration_rate_m_per_yr": titan_migr_rate_m_yr,
                         "titan_migration_timescale_Gyr": round(titan_migr_timescale_gyr, 2),
                         "saturn_spin_perturbation_pct_per_Gyr": round(saturn_spin_perturbation_pct_per_gyr, 4),
-                        "universal_tep_satellite_expansion_law": {
+                        "historical_imposed_differential_drift_scenarios": {
+                            "status": "UNSUPPORTED_LAPSE_DRIVER",
+                            "scope": "Conditional calculations with an imposed differential drift. Paper 0 Step 90 finds negligible direct lapse detuning in the static Earth control.",
                             "t_H_Gyr": round(t_H_gyr_val, 2),
                             "t_mig_TEP_3_over_4_tH_Gyr": round(t_mig_tep_gyr, 2),
                             "t_mig_linear_1H0_3_over_2_tH_Gyr": round(t_mig_1H0_gyr, 2),
-                            "metric_lapse_derivation": "In an ambient-branch planet (M < M_cap) with an interior saturation core boundary at R_T(M) < R_p coupled to an exterior orbit a >> R_T (an inhomogeneous two-zone geometry where differential drift between R_T and a cannot be removed by a homogeneous time redefinition d tau = A(t) dt), the cosmological lapse/mode drift |d ln(omega_mode)/dt| = |d ln|g_00|/dt| = 2 H0 = 4 g_t / c paces the non-axisymmetric resonance-locked spin-to-orbit tidal torque Gamma_mode = -d Phi_mode/d phi = dL_orb/dt = -dJ_p/dt (Fuller et al. 2016; Lainey et al. 2020), yielding da/dt / a = +(2/3)|d ln(omega_mode)/dt| = +(4/3) H0 = 8 g_t / (3 c) = (10.48 Gyr)^(-1), dL_orb/L_orb = +(2/3) H0 dt = -dJ_p/L_orb, d ln|E_orb|/dt = -(4/3) H0 (signed dE_orb/|E_orb| = +(4/3) H0 dt), and <de/dt>_sec = 0.",
+                            "imposed_rate": "The Kepler estimate gives da/dt / a = (2/3) |d ln omega_mode/dt| if the mode is locked and the central gravitational parameter is fixed. The historical comparison imposed 2 H0 or H0 as the relative frequency drift.",
                             "earth_moon_LLR_obs_da_dt_cm_yr": 3.82,
                             "earth_moon_TEP_pred_da_dt_cm_yr": round(dadt_moon_tep_cm_yr, 2),
                             "earth_moon_residual_oceanic_tide_da_dt_cm_yr": round(dadt_moon_tide_res_cm_yr, 2),
@@ -1365,10 +1367,10 @@ def main():
                             "saturn_titan_Cassini_obs_Q": "124 +- 22",
                             "saturn_titan_TEP_pred_Q": saturn_apparent_Q_spectrum["Titan"]["predicted_apparent_Q_TEP_at_10p48Gyr"],
                             "saturn_titan_linear_1H0_pred_Q": saturn_apparent_Q_spectrum["Titan"]["predicted_apparent_Q_linear_1H0_at_20p95Gyr"],
-                            "jupiter_soliton_branch_positive_control": "Jupiter (M = 317.8 M_earth > M_cap = 194.2 M_earth) sits on the rigid soliton branch rather than the drifting ambient branch; correspondingly, its Galilean moons in the 4:2:1 Laplace resonance retain high near-classical Q_Jup = (3.56 +- 0.56)e4 (Lainey et al. 2009) rather than the rapid ~10.5 Gyr ambient-branch expansion observed at Earth (Q ~ 12) and Saturn (Q_Titan = 124 +- 22).",
+                            "jupiter_tidal_context": "The Galilean system has Q_Jup = (3.56 +- 0.56)e4 (Lainey et al. 2009).",
                             "saturn_6_moon_apparent_Q_spectrum": saturn_apparent_Q_spectrum,
                         },
-                        "assessment": "Even under resonance-locked Q_eff = 124 +- 22 (Lainey et al. 2020), Titan transfers < ~0.6% of Saturn's spin angular momentum over Solar-System age — and its fractional orbital expansion rate da/dt / a = (10.81 +- 1.91 Gyr)^(-1) matches both Earth's Moon (10.06 Gyr) and the zero-parameter TEP cosmological drift law da/dt / a = (4/3) H0 = 8 g_t / (3 c) = (10.48 Gyr)^(-1), which simultaneously reproduces the 50x apparent-Q variation across all six measured Saturnian moons.",
+                        "assessment": "The present Titan torque perturbs Saturn's spin by less than about 0.6% over the Solar System age if held constant. The measured recession is consistent with tidal resonance locking.",
                     },
                     "decoupled_outer_moons_soliton_branch_and_ring_shell_audit": {
                         "outer_3_decoupled_moons": outer_moon_soliton_audit,
