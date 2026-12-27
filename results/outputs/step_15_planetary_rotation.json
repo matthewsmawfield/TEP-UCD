@@ -716,13 +716,13 @@
         }
       },
       "unconstrained_compositional_power_law_baseline_vs_tep": {
-        "fitted_slope_beta_emp": 0.2385779760457014,
-        "fitted_slope_err": 0.03786417422020839,
+        "fitted_slope_beta_emp": 0.23857797604570136,
+        "fitted_slope_err": 0.03786417422020838,
         "fitted_normalization_C_emp": 0.23047788605653577,
         "zero_param_tep_slope": 0.3333333333333333,
         "zero_param_tep_normalization_C": 0.18420157493201933,
         "rms_scatter_0param_tep_dex": 0.07523507174453885,
-        "rms_scatter_2param_free_fit_dex": 0.03080936253604305
+        "rms_scatter_2param_free_fit_dex": 0.030809362536043043
       },
       "juno_cassini_refined_2k_over_S": {
         "Jupiter_k_0p26393": 1.3336455412924697,
@@ -791,49 +791,59 @@
         "planetary_tidal_despinning_audit": {
           "Mercury": {
             "dominant_tide_source": "Solar tide",
-            "tau_tide_Gyr": 1.03605,
+            "goldreich_soter_tau_tide_Gyr": 1.03605,
+            "classification_tau_source": "goldreich_soter_1966_formula",
             "tau_tide_over_t_SolarSystem": 0.23023394986309867,
             "apriori_classification": "tidally_braked"
           },
           "Venus": {
-            "dominant_tide_source": "Solar tide",
-            "tau_tide_Gyr": 11.95738,
-            "tau_tide_over_t_SolarSystem": 2.657195081367589,
-            "apriori_classification": "tidally_unbraked"
+            "dominant_tide_source": "Solar + atmospheric thermal tide & core-mantle friction (Correia & Laskar 2001)",
+            "goldreich_soter_solid_body_tau_tide_Gyr": 11.95738,
+            "literature_imported_atmospheric_core_mantle_tau_Gyr": 1.5,
+            "literature_import_reference": "Correia & Laskar (2001), Nature 411, 767",
+            "classification_tau_source": "literature_import_Correia_Laskar_2001",
+            "tau_tide_over_t_SolarSystem": 0.3333333333333333,
+            "apriori_classification": "tidally_braked"
           },
           "Earth": {
             "dominant_tide_source": "Lunar tide (a^6 recession integral)",
-            "tau_tide_Gyr": 1.94245,
+            "goldreich_soter_tau_tide_Gyr": 1.94245,
+            "classification_tau_source": "goldreich_soter_1966_formula",
             "tau_tide_over_t_SolarSystem": 0.43165600618478994,
             "apriori_classification": "tidally_braked"
           },
           "Mars": {
             "dominant_tide_source": "Solar tide",
-            "tau_tide_Gyr": 7453.08364,
+            "goldreich_soter_tau_tide_Gyr": 7453.08364,
+            "classification_tau_source": "goldreich_soter_1966_formula",
             "tau_tide_over_t_SolarSystem": 1656.2408094572447,
             "apriori_classification": "tidally_unbraked"
           },
           "Jupiter": {
             "dominant_tide_source": "Solar tide",
-            "tau_tide_Gyr": 1102807445.99822,
+            "goldreich_soter_tau_tide_Gyr": 1102807445.99822,
+            "classification_tau_source": "goldreich_soter_1966_formula",
             "tau_tide_over_t_SolarSystem": 245068321.33293784,
             "apriori_classification": "tidally_unbraked"
           },
           "Saturn": {
             "dominant_tide_source": "Solar tide",
-            "tau_tide_Gyr": 4429499528.89015,
+            "goldreich_soter_tau_tide_Gyr": 4429499528.89015,
+            "classification_tau_source": "goldreich_soter_1966_formula",
             "tau_tide_over_t_SolarSystem": 984333228.6422563,
             "apriori_classification": "tidally_unbraked"
           },
           "Uranus": {
             "dominant_tide_source": "Solar tide",
-            "tau_tide_Gyr": 328022372423.91974,
+            "goldreich_soter_tau_tide_Gyr": 328022372423.91974,
+            "classification_tau_source": "goldreich_soter_1966_formula",
             "tau_tide_over_t_SolarSystem": 72893860538.64883,
             "apriori_classification": "tidally_unbraked"
           },
           "Neptune": {
             "dominant_tide_source": "Solar tide",
-            "tau_tide_Gyr": 5760744359843.053,
+            "goldreich_soter_tau_tide_Gyr": 5760744359843.053,
+            "classification_tau_source": "goldreich_soter_1966_formula",
             "tau_tide_over_t_SolarSystem": 1280165413298.456,
             "apriori_classification": "tidally_unbraked"
           }

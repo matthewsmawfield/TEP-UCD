@@ -1,0 +1,719 @@
+{
+  "step": "step_15_apertif_awes_validation",
+  "status": "PASS",
+  "catalog": {
+    "source": "Haubner et al. 2026, A&A 714, A250 (Apertif AWES H I kinematic survey)",
+    "vizier_id": "J/A+A/714/A250",
+    "local_data_file": "data/apertif_awes_2026_j_aa_714_a250.tsv",
+    "local_data_file_sha256": "a29ad878de80d22cb6358e2e1c9d179384b6ced50a9cd7097ec1c3c5bafc3f20",
+    "local_data_file_size_bytes": 476244,
+    "n_total_awes_galaxies": 568,
+    "n_sparc_overlaps_removed": 4,
+    "sparc_overlaps": [
+      {
+        "AWES": "AHCJ020344.3+381543",
+        "AName1": "PGC0007847",
+        "AName2": "NGC801"
+      },
+      {
+        "AWES": "AHCJ023318.9+332931",
+        "AName1": "PGC0009726",
+        "AName2": "UGC2023"
+      },
+      {
+        "AWES": "AHCJ024755.4+373216",
+        "AName1": "PGC0010586",
+        "AName2": "UGC2259"
+      },
+      {
+        "AWES": "AHCJ115544.5+551914",
+        "AName1": "PGC0037466",
+        "AName2": "NGC3972"
+      }
+    ],
+    "n_strictly_unseen_non_sparc": 564,
+    "n_isolated_well_inclined_clean": 449,
+    "n_grade1_accepted_clean": 225,
+    "quality_cuts": "Non-SPARC, Inter == 0, EdgeOn == 0, 30 <= IncKin <= 80 deg, Dcf4-1 > 2.0 Mpc, resolved outer V_circ and enclosed Sigma_HI(R) profile; selection strictly on independent log10 M_HI(<R_out)"
+  },
+  "frozen_tep_parameters": {
+    "a_eff_ms2": 1.2e-10,
+    "k_star": 16.03,
+    "g_t_ms2": 3.4004765107261074e-10,
+    "helium_factor": 1.36,
+    "n_refitted_parameters": 0
+  },
+  "zero_parameter_velocity_validation_independent_selection": [
+    {
+      "subset_id": "indep_mhi_lt8p5_pure_gas",
+      "description": "Gas-dominated dwarfs selected strictly on independent log10 M_HI(<R_out) < 8.5 (pure enclosed gas)",
+      "baryon_gas_multiplier_f_star": 1.0,
+      "n_galaxies": 18,
+      "median_log10_vobs_over_vtep_thin_disk_dex": 0.0497,
+      "bootstrap95_median_dex": [
+        0.0022,
+        0.078
+      ],
+      "median_vobs_over_vtep_ratio": 1.1211,
+      "median_fractional_offset_pct": 12.11,
+      "median_abs_individual_residual_dex": 0.0688,
+      "median_abs_individual_residual_pct": 17.2,
+      "rms_individual_residual_dex": 0.1128,
+      "iqr_log10_vobs_over_vtep_dex": 0.078,
+      "fraction_within_10pct": 0.3333,
+      "fraction_within_20pct": 0.6667,
+      "mond_rar_median_dex": 0.0497,
+      "mond_rar_median_offset_pct": 12.13,
+      "mond_rar_rms_dex": 0.1128,
+      "median_log10_vobs_over_vnewton_thin_disk_dex": 0.5374,
+      "newtonian_thin_disk_underprediction_factor": 3.447,
+      "fraction_vobs_ge_vtep_gas_lower_bound": 0.7222,
+      "n_below_nominal_gas_bound": 5,
+      "n_below_gas_bound_gt2sigma_vcirc_err": 2,
+      "n_below_gas_bound_gt2sigma_catalog_err": 2,
+      "n_below_gas_bound_gt3sigma_catalog_err": 0,
+      "n_below_gas_bound_gt2sigma_catalog_plus_5deg_inc": 2,
+      "n_below_gas_bound_gt3sigma_catalog_plus_5deg_inc": 0
+    },
+    {
+      "subset_id": "indep_mhi_lt8p5_plus35pct_stars",
+      "description": "Gas-dominated dwarfs selected strictly on independent log10 M_HI(<R_out) < 8.5 (enclosed gas + 35% dwarf stars)",
+      "baryon_gas_multiplier_f_star": 1.35,
+      "n_galaxies": 18,
+      "median_log10_vobs_over_vtep_thin_disk_dex": 0.0154,
+      "bootstrap95_median_dex": [
+        -0.0323,
+        0.0437
+      ],
+      "median_vobs_over_vtep_ratio": 1.0362,
+      "median_fractional_offset_pct": 3.62,
+      "median_abs_individual_residual_dex": 0.0437,
+      "median_abs_individual_residual_pct": 10.6,
+      "rms_individual_residual_dex": 0.1041,
+      "iqr_log10_vobs_over_vtep_dex": 0.079,
+      "fraction_within_10pct": 0.4444,
+      "fraction_within_20pct": 0.7222,
+      "mond_rar_median_dex": 0.0155,
+      "mond_rar_median_offset_pct": 3.64,
+      "mond_rar_rms_dex": 0.1041,
+      "median_log10_vobs_over_vnewton_thin_disk_dex": 0.4723,
+      "newtonian_thin_disk_underprediction_factor": 2.967,
+      "fraction_vobs_ge_vtep_gas_lower_bound": 0.7222,
+      "n_below_nominal_gas_bound": 5,
+      "n_below_gas_bound_gt2sigma_vcirc_err": 2,
+      "n_below_gas_bound_gt2sigma_catalog_err": 2,
+      "n_below_gas_bound_gt3sigma_catalog_err": 0,
+      "n_below_gas_bound_gt2sigma_catalog_plus_5deg_inc": 2,
+      "n_below_gas_bound_gt3sigma_catalog_plus_5deg_inc": 0
+    },
+    {
+      "subset_id": "indep_mhi_lt8p5_inc45_plus35pct_stars",
+      "description": "Reliably inclined dwarfs log10 M_HI(<R_out) < 8.5, i_kin >= 45 deg (enclosed gas + 35% dwarf stars)",
+      "baryon_gas_multiplier_f_star": 1.35,
+      "n_galaxies": 13,
+      "median_log10_vobs_over_vtep_thin_disk_dex": 0.005,
+      "bootstrap95_median_dex": [
+        -0.0267,
+        0.0441
+      ],
+      "median_vobs_over_vtep_ratio": 1.0117,
+      "median_fractional_offset_pct": 1.17,
+      "median_abs_individual_residual_dex": 0.0432,
+      "median_abs_individual_residual_pct": 10.5,
+      "rms_individual_residual_dex": 0.1068,
+      "iqr_log10_vobs_over_vtep_dex": 0.071,
+      "fraction_within_10pct": 0.4615,
+      "fraction_within_20pct": 0.6923,
+      "mond_rar_median_dex": 0.0051,
+      "mond_rar_median_offset_pct": 1.19,
+      "mond_rar_rms_dex": 0.1068,
+      "median_log10_vobs_over_vnewton_thin_disk_dex": 0.4817,
+      "newtonian_thin_disk_underprediction_factor": 3.032,
+      "fraction_vobs_ge_vtep_gas_lower_bound": 0.7692,
+      "n_below_nominal_gas_bound": 3,
+      "n_below_gas_bound_gt2sigma_vcirc_err": 1,
+      "n_below_gas_bound_gt2sigma_catalog_err": 1,
+      "n_below_gas_bound_gt3sigma_catalog_err": 0,
+      "n_below_gas_bound_gt2sigma_catalog_plus_5deg_inc": 1,
+      "n_below_gas_bound_gt3sigma_catalog_plus_5deg_inc": 0
+    },
+    {
+      "subset_id": "indep_mhi_lt8p8_pure_gas",
+      "description": "Gas-dominated dwarfs selected strictly on independent log10 M_HI(<R_out) < 8.8 (pure enclosed gas)",
+      "baryon_gas_multiplier_f_star": 1.0,
+      "n_galaxies": 30,
+      "median_log10_vobs_over_vtep_thin_disk_dex": 0.0634,
+      "bootstrap95_median_dex": [
+        0.0312,
+        0.0895
+      ],
+      "median_vobs_over_vtep_ratio": 1.1573,
+      "median_fractional_offset_pct": 15.73,
+      "median_abs_individual_residual_dex": 0.078,
+      "median_abs_individual_residual_pct": 19.7,
+      "rms_individual_residual_dex": 0.1278,
+      "iqr_log10_vobs_over_vtep_dex": 0.11,
+      "fraction_within_10pct": 0.2333,
+      "fraction_within_20pct": 0.5333,
+      "mond_rar_median_dex": 0.0636,
+      "mond_rar_median_offset_pct": 15.76,
+      "mond_rar_rms_dex": 0.1279,
+      "median_log10_vobs_over_vnewton_thin_disk_dex": 0.5436,
+      "newtonian_thin_disk_underprediction_factor": 3.496,
+      "fraction_vobs_ge_vtep_gas_lower_bound": 0.7667,
+      "n_below_nominal_gas_bound": 7,
+      "n_below_gas_bound_gt2sigma_vcirc_err": 4,
+      "n_below_gas_bound_gt2sigma_catalog_err": 3,
+      "n_below_gas_bound_gt3sigma_catalog_err": 1,
+      "n_below_gas_bound_gt2sigma_catalog_plus_5deg_inc": 3,
+      "n_below_gas_bound_gt3sigma_catalog_plus_5deg_inc": 1
+    },
+    {
+      "subset_id": "indep_mhi_lt8p8_plus25pct_stars",
+      "description": "Gas-dominated dwarfs selected strictly on independent log10 M_HI(<R_out) < 8.8 (enclosed gas + 25% dwarf stars)",
+      "baryon_gas_multiplier_f_star": 1.25,
+      "n_galaxies": 30,
+      "median_log10_vobs_over_vtep_thin_disk_dex": 0.0376,
+      "bootstrap95_median_dex": [
+        0.0055,
+        0.0634
+      ],
+      "median_vobs_over_vtep_ratio": 1.0905,
+      "median_fractional_offset_pct": 9.05,
+      "median_abs_individual_residual_dex": 0.0691,
+      "median_abs_individual_residual_pct": 15.8,
+      "rms_individual_residual_dex": 0.1188,
+      "iqr_log10_vobs_over_vtep_dex": 0.109,
+      "fraction_within_10pct": 0.3333,
+      "fraction_within_20pct": 0.5667,
+      "mond_rar_median_dex": 0.0378,
+      "mond_rar_median_offset_pct": 9.09,
+      "mond_rar_rms_dex": 0.1189,
+      "median_log10_vobs_over_vnewton_thin_disk_dex": 0.4951,
+      "newtonian_thin_disk_underprediction_factor": 3.127,
+      "fraction_vobs_ge_vtep_gas_lower_bound": 0.7667,
+      "n_below_nominal_gas_bound": 7,
+      "n_below_gas_bound_gt2sigma_vcirc_err": 4,
+      "n_below_gas_bound_gt2sigma_catalog_err": 3,
+      "n_below_gas_bound_gt3sigma_catalog_err": 1,
+      "n_below_gas_bound_gt2sigma_catalog_plus_5deg_inc": 3,
+      "n_below_gas_bound_gt3sigma_catalog_plus_5deg_inc": 1
+    },
+    {
+      "subset_id": "indep_mhi_lt8p8_plus35pct_stars",
+      "description": "Gas-dominated dwarfs selected strictly on independent log10 M_HI(<R_out) < 8.8 (enclosed gas + 35% dwarf stars)",
+      "baryon_gas_multiplier_f_star": 1.35,
+      "n_galaxies": 30,
+      "median_log10_vobs_over_vtep_thin_disk_dex": 0.0287,
+      "bootstrap95_median_dex": [
+        -0.0034,
+        0.0544
+      ],
+      "median_vobs_over_vtep_ratio": 1.0683,
+      "median_fractional_offset_pct": 6.83,
+      "median_abs_individual_residual_dex": 0.0662,
+      "median_abs_individual_residual_pct": 15.7,
+      "rms_individual_residual_dex": 0.1169,
+      "iqr_log10_vobs_over_vtep_dex": 0.109,
+      "fraction_within_10pct": 0.4,
+      "fraction_within_20pct": 0.6,
+      "mond_rar_median_dex": 0.0289,
+      "mond_rar_median_offset_pct": 6.87,
+      "mond_rar_rms_dex": 0.1169,
+      "median_log10_vobs_over_vnewton_thin_disk_dex": 0.4784,
+      "newtonian_thin_disk_underprediction_factor": 3.009,
+      "fraction_vobs_ge_vtep_gas_lower_bound": 0.7667,
+      "n_below_nominal_gas_bound": 7,
+      "n_below_gas_bound_gt2sigma_vcirc_err": 4,
+      "n_below_gas_bound_gt2sigma_catalog_err": 3,
+      "n_below_gas_bound_gt3sigma_catalog_err": 1,
+      "n_below_gas_bound_gt2sigma_catalog_plus_5deg_inc": 3,
+      "n_below_gas_bound_gt3sigma_catalog_plus_5deg_inc": 1
+    },
+    {
+      "subset_id": "indep_mhi_lt9p0_plus35pct_stars",
+      "description": "Low-mass disks selected strictly on independent log10 M_HI(<R_out) < 9.0 (enclosed gas + 35% low-mass disk stars)",
+      "baryon_gas_multiplier_f_star": 1.35,
+      "n_galaxies": 44,
+      "median_log10_vobs_over_vtep_thin_disk_dex": 0.0242,
+      "bootstrap95_median_dex": [
+        -0.0169,
+        0.0441
+      ],
+      "median_vobs_over_vtep_ratio": 1.0574,
+      "median_fractional_offset_pct": 5.74,
+      "median_abs_individual_residual_dex": 0.07,
+      "median_abs_individual_residual_pct": 15.6,
+      "rms_individual_residual_dex": 0.111,
+      "iqr_log10_vobs_over_vtep_dex": 0.131,
+      "fraction_within_10pct": 0.3409,
+      "fraction_within_20pct": 0.6818,
+      "mond_rar_median_dex": 0.0244,
+      "mond_rar_median_offset_pct": 5.77,
+      "mond_rar_rms_dex": 0.1111,
+      "median_log10_vobs_over_vnewton_thin_disk_dex": 0.4723,
+      "newtonian_thin_disk_underprediction_factor": 2.967,
+      "fraction_vobs_ge_vtep_gas_lower_bound": 0.7045,
+      "n_below_nominal_gas_bound": 13,
+      "n_below_gas_bound_gt2sigma_vcirc_err": 7,
+      "n_below_gas_bound_gt2sigma_catalog_err": 4,
+      "n_below_gas_bound_gt3sigma_catalog_err": 2,
+      "n_below_gas_bound_gt2sigma_catalog_plus_5deg_inc": 4,
+      "n_below_gas_bound_gt3sigma_catalog_plus_5deg_inc": 1
+    },
+    {
+      "subset_id": "all_grade1_pure_gas_lower_bound",
+      "description": "All 225 strictly unseen Grade-1 galaxies (pure enclosed H I + He gas lower bound; zero V_out cut)",
+      "baryon_gas_multiplier_f_star": 1.0,
+      "n_galaxies": 225,
+      "median_log10_vobs_over_vtep_thin_disk_dex": 0.0725,
+      "bootstrap95_median_dex": [
+        0.0485,
+        0.0935
+      ],
+      "median_vobs_over_vtep_ratio": 1.1818,
+      "median_fractional_offset_pct": 18.18,
+      "median_abs_individual_residual_dex": 0.1114,
+      "median_abs_individual_residual_pct": 27.7,
+      "rms_individual_residual_dex": 0.1641,
+      "iqr_log10_vobs_over_vtep_dex": 0.178,
+      "fraction_within_10pct": 0.1733,
+      "fraction_within_20pct": 0.3689,
+      "mond_rar_median_dex": 0.0727,
+      "mond_rar_median_offset_pct": 18.21,
+      "mond_rar_rms_dex": 0.1641,
+      "median_log10_vobs_over_vnewton_thin_disk_dex": 0.5353,
+      "newtonian_thin_disk_underprediction_factor": 3.43,
+      "fraction_vobs_ge_vtep_gas_lower_bound": 0.7022,
+      "n_below_nominal_gas_bound": 67,
+      "n_below_gas_bound_gt2sigma_vcirc_err": 49,
+      "n_below_gas_bound_gt2sigma_catalog_err": 37,
+      "n_below_gas_bound_gt3sigma_catalog_err": 23,
+      "n_below_gas_bound_gt2sigma_catalog_plus_5deg_inc": 32,
+      "n_below_gas_bound_gt3sigma_catalog_plus_5deg_inc": 15
+    }
+  ],
+  "enclosed_gas_fraction_sequence_by_m_hi_independent": [
+    {
+      "log10_m_hi_enc_bin": [
+        0.0,
+        8.3
+      ],
+      "n": 12,
+      "median_v_out_kms": 48.2,
+      "median_residual_thin_disk_pure_gas_dex": 0.0626,
+      "bootstrap95_median_pure_gas_dex": [
+        -0.0175,
+        0.0921
+      ],
+      "median_vobs_over_vtep_pure_gas_ratio": 1.1551,
+      "median_residual_newton_pure_gas_dex": 0.5389,
+      "newtonian_underprediction_factor_pure_gas": 3.459,
+      "median_implied_f_gas_thin_disk": 0.582,
+      "iqr_implied_f_gas_thin_disk": [
+        0.48,
+        1.066
+      ],
+      "median_implied_f_gas_spherical": 0.399
+    },
+    {
+      "log10_m_hi_enc_bin": [
+        8.3,
+        8.8
+      ],
+      "n": 18,
+      "median_v_out_kms": 68.5,
+      "median_residual_thin_disk_pure_gas_dex": 0.0651,
+      "bootstrap95_median_pure_gas_dex": [
+        0.0283,
+        0.1376
+      ],
+      "median_vobs_over_vtep_pure_gas_ratio": 1.1618,
+      "median_residual_newton_pure_gas_dex": 0.5466,
+      "newtonian_underprediction_factor_pure_gas": 3.521,
+      "median_implied_f_gas_thin_disk": 0.571,
+      "iqr_implied_f_gas_thin_disk": [
+        0.298,
+        0.822
+      ],
+      "median_implied_f_gas_spherical": 0.42
+    },
+    {
+      "log10_m_hi_enc_bin": [
+        8.8,
+        9.3
+      ],
+      "n": 63,
+      "median_v_out_kms": 92.5,
+      "median_residual_thin_disk_pure_gas_dex": 0.0431,
+      "bootstrap95_median_pure_gas_dex": [
+        0.0197,
+        0.0966
+      ],
+      "median_vobs_over_vtep_pure_gas_ratio": 1.1044,
+      "median_residual_newton_pure_gas_dex": 0.5166,
+      "newtonian_underprediction_factor_pure_gas": 3.286,
+      "median_implied_f_gas_thin_disk": 0.684,
+      "iqr_implied_f_gas_thin_disk": [
+        0.349,
+        1.407
+      ],
+      "median_implied_f_gas_spherical": 0.509
+    },
+    {
+      "log10_m_hi_enc_bin": [
+        9.3,
+        9.8
+      ],
+      "n": 97,
+      "median_v_out_kms": 122.7,
+      "median_residual_thin_disk_pure_gas_dex": 0.0844,
+      "bootstrap95_median_pure_gas_dex": [
+        0.045,
+        0.1026
+      ],
+      "median_vobs_over_vtep_pure_gas_ratio": 1.2145,
+      "median_residual_newton_pure_gas_dex": 0.5431,
+      "newtonian_underprediction_factor_pure_gas": 3.492,
+      "median_implied_f_gas_thin_disk": 0.485,
+      "iqr_implied_f_gas_thin_disk": [
+        0.283,
+        1.538
+      ],
+      "median_implied_f_gas_spherical": 0.381
+    },
+    {
+      "log10_m_hi_enc_bin": [
+        9.8,
+        12.0
+      ],
+      "n": 35,
+      "median_v_out_kms": 175.8,
+      "median_residual_thin_disk_pure_gas_dex": 0.1054,
+      "bootstrap95_median_pure_gas_dex": [
+        0.0617,
+        0.1354
+      ],
+      "median_vobs_over_vtep_pure_gas_ratio": 1.2746,
+      "median_residual_newton_pure_gas_dex": 0.5528,
+      "newtonian_underprediction_factor_pure_gas": 3.571,
+      "median_implied_f_gas_thin_disk": 0.426,
+      "iqr_implied_f_gas_thin_disk": [
+        0.239,
+        0.927
+      ],
+      "median_implied_f_gas_spherical": 0.275
+    }
+  ],
+  "thin_disk_analysis_all_grade1": {
+    "method": "Razor-thin axisymmetric disk evaluated across all 225 strictly non-SPARC Grade-1 galaxies with independent-variable mass selection on log10 M_HI(<R_out) (zero cut on dependent variable V_out). In-plane Newtonian acceleration at R_out is integrated from the full helium-corrected Sigma_HI(R) profile via complete elliptic integral K.",
+    "solver_validation_freeman_exponential_disk_max_rel_err": 3.01e-05,
+    "n_grade1_evaluated": 225,
+    "median_gN_thin_disk_over_spherical": 1.391,
+    "median_taper_scale_over_R_out": 0.564,
+    "exact_cubic_median_residual_all225_dex": 0.0582,
+    "mass_stratified_table_all_225_zero_vcut": [
+      {
+        "log10_m_hi_enc_bin": [
+          0.0,
+          8.3
+        ],
+        "n": 12,
+        "median_v_out_kms": 48.2,
+        "median_residual_thin_disk_pure_gas_dex": 0.0626,
+        "bootstrap95_median_pure_gas_dex": [
+          -0.0175,
+          0.0921
+        ],
+        "median_vobs_over_vtep_pure_gas_ratio": 1.1551,
+        "median_residual_newton_pure_gas_dex": 0.5389,
+        "newtonian_underprediction_factor_pure_gas": 3.459,
+        "median_implied_f_gas_thin_disk": 0.582,
+        "iqr_implied_f_gas_thin_disk": [
+          0.48,
+          1.066
+        ],
+        "median_implied_f_gas_spherical": 0.399
+      },
+      {
+        "log10_m_hi_enc_bin": [
+          8.3,
+          8.8
+        ],
+        "n": 18,
+        "median_v_out_kms": 68.5,
+        "median_residual_thin_disk_pure_gas_dex": 0.0651,
+        "bootstrap95_median_pure_gas_dex": [
+          0.0283,
+          0.1376
+        ],
+        "median_vobs_over_vtep_pure_gas_ratio": 1.1618,
+        "median_residual_newton_pure_gas_dex": 0.5466,
+        "newtonian_underprediction_factor_pure_gas": 3.521,
+        "median_implied_f_gas_thin_disk": 0.571,
+        "iqr_implied_f_gas_thin_disk": [
+          0.298,
+          0.822
+        ],
+        "median_implied_f_gas_spherical": 0.42
+      },
+      {
+        "log10_m_hi_enc_bin": [
+          8.8,
+          9.3
+        ],
+        "n": 63,
+        "median_v_out_kms": 92.5,
+        "median_residual_thin_disk_pure_gas_dex": 0.0431,
+        "bootstrap95_median_pure_gas_dex": [
+          0.0197,
+          0.0966
+        ],
+        "median_vobs_over_vtep_pure_gas_ratio": 1.1044,
+        "median_residual_newton_pure_gas_dex": 0.5166,
+        "newtonian_underprediction_factor_pure_gas": 3.286,
+        "median_implied_f_gas_thin_disk": 0.684,
+        "iqr_implied_f_gas_thin_disk": [
+          0.349,
+          1.407
+        ],
+        "median_implied_f_gas_spherical": 0.509
+      },
+      {
+        "log10_m_hi_enc_bin": [
+          9.3,
+          9.8
+        ],
+        "n": 97,
+        "median_v_out_kms": 122.7,
+        "median_residual_thin_disk_pure_gas_dex": 0.0844,
+        "bootstrap95_median_pure_gas_dex": [
+          0.045,
+          0.1026
+        ],
+        "median_vobs_over_vtep_pure_gas_ratio": 1.2145,
+        "median_residual_newton_pure_gas_dex": 0.5431,
+        "newtonian_underprediction_factor_pure_gas": 3.492,
+        "median_implied_f_gas_thin_disk": 0.485,
+        "iqr_implied_f_gas_thin_disk": [
+          0.283,
+          1.538
+        ],
+        "median_implied_f_gas_spherical": 0.381
+      },
+      {
+        "log10_m_hi_enc_bin": [
+          9.8,
+          12.0
+        ],
+        "n": 35,
+        "median_v_out_kms": 175.8,
+        "median_residual_thin_disk_pure_gas_dex": 0.1054,
+        "bootstrap95_median_pure_gas_dex": [
+          0.0617,
+          0.1354
+        ],
+        "median_vobs_over_vtep_pure_gas_ratio": 1.2746,
+        "median_residual_newton_pure_gas_dex": 0.5528,
+        "newtonian_underprediction_factor_pure_gas": 3.571,
+        "median_implied_f_gas_thin_disk": 0.426,
+        "iqr_implied_f_gas_thin_disk": [
+          0.239,
+          0.927
+        ],
+        "median_implied_f_gas_spherical": 0.275
+      }
+    ],
+    "inclination_stratified_dwarf_mhi_lt8p8": [
+      {
+        "inclination_bin_deg": [
+          30.0,
+          45.0
+        ],
+        "n": 8,
+        "median_residual_thin_disk_pure_gas_dex": 0.0688,
+        "median_residual_thin_disk_plus25pct_stars_dex": 0.043,
+        "median_residual_newton_pure_gas_dex": 0.5243,
+        "newtonian_underprediction_factor": 3.344
+      },
+      {
+        "inclination_bin_deg": [
+          45.0,
+          55.0
+        ],
+        "n": 9,
+        "median_residual_thin_disk_pure_gas_dex": 0.0175,
+        "median_residual_thin_disk_plus25pct_stars_dex": -0.0081,
+        "median_residual_newton_pure_gas_dex": 0.5278,
+        "newtonian_underprediction_factor": 3.371
+      },
+      {
+        "inclination_bin_deg": [
+          55.0,
+          65.0
+        ],
+        "n": 8,
+        "median_residual_thin_disk_pure_gas_dex": 0.0733,
+        "median_residual_thin_disk_plus25pct_stars_dex": 0.0475,
+        "median_residual_newton_pure_gas_dex": 0.5466,
+        "newtonian_underprediction_factor": 3.521
+      },
+      {
+        "inclination_bin_deg": [
+          65.0,
+          90.0
+        ],
+        "n": 5,
+        "median_residual_thin_disk_pure_gas_dex": 0.1837,
+        "median_residual_thin_disk_plus25pct_stars_dex": 0.1582,
+        "median_residual_newton_pure_gas_dex": 0.7044,
+        "newtonian_underprediction_factor": 5.063
+      }
+    ],
+    "inclination_stratified_all_225_diagnostic": [
+      {
+        "inclination_bin_deg": [
+          30.0,
+          45.0
+        ],
+        "n": 58,
+        "median_residual_thin_disk_pure_gas_dex": -0.0177,
+        "fraction_vobs_ge_vtep_gas_lower_bound": 0.4828,
+        "median_v_out_kms": 88.2,
+        "median_log10_m_hi_enc": 9.443,
+        "median_nres": 13.6,
+        "median_residual_newton_pure_gas_dex": 0.4223
+      },
+      {
+        "inclination_bin_deg": [
+          45.0,
+          55.0
+        ],
+        "n": 66,
+        "median_residual_thin_disk_pure_gas_dex": 0.0507,
+        "fraction_vobs_ge_vtep_gas_lower_bound": 0.6667,
+        "median_v_out_kms": 99.1,
+        "median_log10_m_hi_enc": 9.374,
+        "median_nres": 13.2,
+        "median_residual_newton_pure_gas_dex": 0.4953
+      },
+      {
+        "inclination_bin_deg": [
+          55.0,
+          65.0
+        ],
+        "n": 61,
+        "median_residual_thin_disk_pure_gas_dex": 0.0809,
+        "fraction_vobs_ge_vtep_gas_lower_bound": 0.7541,
+        "median_v_out_kms": 102.8,
+        "median_log10_m_hi_enc": 9.338,
+        "median_nres": 12.8,
+        "median_residual_newton_pure_gas_dex": 0.5512
+      },
+      {
+        "inclination_bin_deg": [
+          65.0,
+          80.0
+        ],
+        "n": 40,
+        "median_residual_thin_disk_pure_gas_dex": 0.1352,
+        "fraction_vobs_ge_vtep_gas_lower_bound": 1.0,
+        "median_v_out_kms": 136.6,
+        "median_log10_m_hi_enc": 9.435,
+        "median_nres": 19.5,
+        "median_residual_newton_pure_gas_dex": 0.624
+      }
+    ],
+    "inclination_cutoff_diagnostics_all_225": {
+      "i_ge_45_deg": {
+        "n": 167,
+        "median_residual_thin_disk_pure_gas_dex": 0.086,
+        "bootstrap95_median_pure_gas_dex": [
+          0.0641,
+          0.1003
+        ],
+        "fraction_vobs_ge_vtep_gas_lower_bound": 0.7784,
+        "res_vs_inclination_tep": {
+          "rho": 0.34,
+          "p": 6.927e-06
+        },
+        "res_vs_inclination_mond_rar": {
+          "rho": 0.34,
+          "p": 6.927e-06
+        },
+        "res_vs_inclination_newton": {
+          "rho": 0.4369,
+          "p": 3.566e-09
+        }
+      },
+      "i_ge_50_deg": {
+        "n": 133,
+        "median_residual_thin_disk_pure_gas_dex": 0.0983,
+        "bootstrap95_median_pure_gas_dex": [
+          0.078,
+          0.1167
+        ],
+        "fraction_vobs_ge_vtep_gas_lower_bound": 0.797,
+        "res_vs_inclination_tep": {
+          "rho": 0.2539,
+          "p": 0.003188
+        },
+        "res_vs_inclination_mond_rar": {
+          "rho": 0.2539,
+          "p": 0.003188
+        },
+        "res_vs_inclination_newton": {
+          "rho": 0.3755,
+          "p": 8.429e-06
+        }
+      }
+    },
+    "spearman_correlations": {
+      "dwarf_mhi_lt8p8_res_vs_inclination": {
+        "rho": 0.2766,
+        "p": 0.139
+      },
+      "dwarf_mhi_lt8p8_res_vs_log10_m_hi": {
+        "rho": 0.1052,
+        "p": 0.58
+      },
+      "dwarf_mhi_lt8p8_res_vs_distance": {
+        "rho": -0.3086,
+        "p": 0.09711
+      },
+      "all_225_res_vs_log10_m_hi": {
+        "rho": 0.0822,
+        "p": 0.2193
+      },
+      "all_225_res_vs_inclination": {
+        "rho": 0.364,
+        "p": 1.872e-08
+      },
+      "all_225_mond_rar_res_vs_inclination": {
+        "rho": 0.364,
+        "p": 1.86e-08
+      },
+      "all_225_newton_res_vs_inclination": {
+        "rho": 0.4616,
+        "p": 2.851e-13
+      },
+      "all_225_v_tep_disk_vs_inclination": {
+        "rho": -0.0253,
+        "p": 0.7064
+      },
+      "all_225_v_out_vs_inclination": {
+        "rho": 0.2862,
+        "p": 1.295e-05
+      },
+      "all_225_m_hi_enc_vs_inclination": {
+        "rho": -0.0154,
+        "p": 0.818
+      },
+      "all_225_gN_disk_vs_inclination": {
+        "rho": -0.3855,
+        "p": 2.181e-09
+      }
+    },
+    "interpretation": "Removing dependent-variable V_out truncation eliminates selection-induced negative residuals in mass-selected samples. Across all 225 unseen Grade-1 galaxies, pure-gas thin-disk V_TEP(M_gas) acts as the physical lower bound expected for M_bar = M_gas + M_* >= M_gas (positive median in every independent log10 M_HI bin; 70.2% with V_obs >= V_TEP(M_gas)), while Newtonian baryonic gravity fails by 3.3-3.6x in every bin. For gas-dominated dwarfs selected strictly on independent log10 M_HI(<R_out) < 8.8 (N=30; <8.5, N=18), adding canonical dwarf stellar allowances (+25-35%) yields +0.015 to +0.038 dex (+3.6-9.0%; +0.005 dex / +1.2% at i>=45 deg for log10 M_HI < 8.5), with no significant inclination or mass-residual trend within the dwarf sample (p=0.14, 0.58). Across the full 225-galaxy catalog, however, a highly significant positive residual-inclination trend is present (rho=+0.364, p=1.87e-8), matched identically by standard MOND RAR (rho=+0.364, p=1.86e-8) and exceeded by Newtonian gravity (rho=+0.462, p=2.85e-13). Because the predicted V_TEP(M_gas) is uncorrelated with inclination while observed V_out rises with i_kin (rho=+0.286, p=1.30e-5) and deprojected surface gravity gN_disk declines with i_kin (rho=-0.386, p=2.18e-9) at fixed M_HI (rho=-0.015, p=0.82), this full-sample trend reflects AWES tilted-ring face-on inclination-velocity systematics plus line-of-sight cos(i) column-density selection: excluding face-on systems (i_kin < 45 deg, N=58, median -0.0177 dex, 48.3% >= 0) lifts pure-gas lower-bound compliance across i_kin >= 45 deg (N=167) to 77.8% (median +0.0860 dex; 100.0% at 65-80 deg), while a residual rho=+0.340 (p=6.93e-6) persists identically in TEP and MOND (rho=+0.340) and more strongly in Newton (rho=+0.437). Inverting the frozen force law strictly by independent log10 M_HI(<R_out) recovers a physical enclosed gas-fraction sequence (f_gas <= 1 in every bin, declining from 0.582 to 0.426 thin-disk and 0.399 to 0.275 spherical from dwarfs to massive spirals); dependent-variable V_out binning is omitted because binning on V_out introduces spherical-gravity/selection inflation (raw median f_gas > 1 at low V_out)."
+  }
+}

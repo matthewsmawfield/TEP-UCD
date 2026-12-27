@@ -222,7 +222,7 @@ def run_confound_test():
     for thresh in THRESHOLDS:
         masses, m_enc_list, r_dm_list, rdm_over_rd, rho_enc, g_bar_at_rdm, names = [], [], [], [], [], [], []
         masses_brk, m_enc_brk, r_dm_brk, rd_brk, vat_brk, v10_brk, v22_brk, rdm_over_rd_brk, rho_enc_brk, g_bar_brk = [], [], [], [], [], [], [], [], [], []
-        tobit_m, tobit_r_interp, tobit_rd, tobit_rho, tobit_is_cens = [], [], [], [], []
+        tobit_m, tobit_r_interp, tobit_rd, tobit_rho, tobit_gbar, tobit_is_cens = [], [], [], [], [], []
         n_left_censored = 0
         for name, rc in rotation_curves.items():
             if name not in galaxy_props:
@@ -256,11 +256,14 @@ def run_confound_test():
             R_dm_c, is_cens = find_rdm_interpolated(rc['R'], rc['Vobs'], V_bar, thresh)
             if np.isfinite(R_dm_c) and R_dm_c > 0:
                 rho_c_all = enclosed_mean_density(rc['R'], V_bar, R_dm_c)
-                if np.isfinite(rho_c_all) and rho_c_all > 0:
+                v_at_c_all = float(np.interp(R_dm_c, rc['R'], V_bar))
+                g_at_c_all = (v_at_c_all ** 2) / R_dm_c
+                if np.isfinite(rho_c_all) and rho_c_all > 0 and np.isfinite(g_at_c_all) and g_at_c_all > 0:
                     tobit_m.append(M_bar)
                     tobit_r_interp.append(R_dm_c)
                     tobit_rd.append(R_d)
                     tobit_rho.append(rho_c_all)
+                    tobit_gbar.append(g_at_c_all)
                     tobit_is_cens.append(bool(is_cens))
             if is_cens:
                 n_left_censored += 1
@@ -295,6 +298,7 @@ def run_confound_test():
         ty_size = np.log10(np.array(tobit_r_interp) / np.array(tobit_rd))
         ty_rad = np.log10(np.array(tobit_r_interp))
         ty_rho = np.log10(np.array(tobit_rho))
+        ty_gbar = np.log10(np.array(tobit_gbar))
         tcens = np.array(tobit_is_cens, dtype=bool)
         def _fit_tobit_vec(y_vec, right_cens=False):
             def _nll(params):
@@ -304,9 +308,29 @@ def run_confound_test():
                 if right_cens:
                     return -(np.sum(stats.norm.logpdf(z_t[~tcens]) - lsig_t) + np.sum(stats.norm.logsf(z_t[tcens])))
                 return -(np.sum(stats.norm.logpdf(z_t[~tcens]) - lsig_t) + np.sum(stats.norm.logcdf(z_t[tcens])))
-            r_t = minimize(_nll, [float(np.mean(y_vec[~tcens])), 0.1, np.log(0.4)], method="BFGS")
-            b_t = float(r_t.x[1])
-            se_t = float(np.sqrt(r_t.hess_inv[1, 1]))
+            r_nm = minimize(_nll, [float(np.mean(y_vec[~tcens])), 0.0, np.log(0.4)], method="Nelder-Mead",
+                            options={"xatol": 1e-11, "fatol": 1e-11, "maxiter": 5000})
+            r_t = minimize(_nll, r_nm.x, method="BFGS", options={"gtol": 1e-10})
+            # Exact numerical Hessian of the Tobit negative log-likelihood at the MLE
+            # (BFGS quasi-Newton hess_inv is unreliable for 3-parameter censored MLEs).
+            x_opt = r_t.x
+            eps_h = 1e-4
+            f0 = _nll(x_opt)
+            H = np.zeros((3, 3), dtype=float)
+            for i_h in range(3):
+                for j_h in range(i_h, 3):
+                    ei = np.zeros(3); ei[i_h] = eps_h
+                    ej = np.zeros(3); ej[j_h] = eps_h
+                    if i_h == j_h:
+                        H[i_h, i_h] = (_nll(x_opt + ei) - 2.0 * f0 + _nll(x_opt - ei)) / (eps_h ** 2)
+                    else:
+                        H[i_h, j_h] = H[j_h, i_h] = (
+                            _nll(x_opt + ei + ej) - _nll(x_opt + ei - ej)
+                            - _nll(x_opt - ei + ej) + _nll(x_opt - ei - ej)
+                        ) / (4.0 * eps_h ** 2)
+            cov_exact = np.linalg.inv(H)
+            b_t = float(x_opt[1])
+            se_t = float(np.sqrt(cov_exact[1, 1]))
             z_t = b_t / se_t
             p_t = float(2.0 * (1.0 - stats.norm.cdf(abs(z_t))))
             return b_t, se_t, float(z_t), p_t
@@ -314,6 +338,44 @@ def run_confound_test():
         b_tob_size, se_tob_size, z_tob_size, p_tob_size = _fit_tobit_vec(ty_size, False)
         b_tob_rad, se_tob_rad, z_tob_rad, p_tob_rad = _fit_tobit_vec(ty_rad, False)
         b_tob_rho_rc, se_tob_rho_rc, z_tob_rho_rc, p_tob_rho_rc = _fit_tobit_vec(ty_rho, True)
+
+        # Direct monotonicity audit of rho_enc(R) and g_bar(R) at R_min for left-censored systems:
+        # verifies whether R_DM <= R_min implies >= (right-censoring) or <= (left-censoring).
+        n_cens_mono = 0
+        n_rho_dec_at_rmin = 0
+        n_gbar_inc_at_rmin = 0
+        n_gbar_peak_gt_rmin = 0
+        for name, rc in rotation_curves.items():
+            if name not in galaxy_props:
+                continue
+            props = galaxy_props[name]
+            R_d_m = props['R_d']
+            if not np.isfinite(R_d_m) or R_d_m <= 0 or len(rc['R']) < 5:
+                continue
+            V_bar2_m = np.abs(rc['Vgas']) * rc['Vgas'] + ML_DISK * np.abs(rc['Vdisk']) * rc['Vdisk'] + ML_BULGE * np.abs(rc['Vbul']) * rc['Vbul']
+            V_bar_m = np.sqrt(np.clip(V_bar2_m, 0.0, None))
+            M_bar_m = props['L_36'] * ML_DISK + GAS_FACTOR * props['MHI']
+            R_dm_m = find_rdm_for_threshold(rc['R'], rc['Vobs'], V_bar_m, thresh)
+            if not np.isfinite(R_dm_m) or R_dm_m <= 0 or M_bar_m <= 0:
+                continue
+            rho_m = enclosed_mean_density(rc['R'], V_bar_m, R_dm_m)
+            if not np.isfinite(rho_m) or rho_m <= 0:
+                continue
+            _, is_cens_m = find_rdm_interpolated(rc['R'], rc['Vobs'], V_bar_m, thresh)
+            if is_cens_m:
+                n_cens_mono += 1
+                valid_m = (V_bar_m > 5) & (rc['Vobs'] > 0) & (rc['R'] > 0)
+                Rv_m = rc['R'][valid_m]
+                Vbv_m = V_bar_m[valid_m]
+                if len(Rv_m) >= 2:
+                    rhov_m = 3.0 * (Vbv_m**2 * Rv_m / G_KPC) / (4.0 * np.pi * Rv_m**3) * MSUN_PC3
+                    gv_m = (Vbv_m**2) / Rv_m
+                    if rhov_m[1] < rhov_m[0]:
+                        n_rho_dec_at_rmin += 1
+                    if gv_m[1] > gv_m[0]:
+                        n_gbar_inc_at_rmin += 1
+                    if float(np.max(gv_m)) > float(gv_m[0]):
+                        n_gbar_peak_gt_rmin += 1
         sl_rad_brk, ic_rad_brk, r_rad_brk, p_rad_brk, se_rad_brk = stats.linregress(np.log10(masses_brk), np.log10(r_dm_brk))
         rms_rad_brk_ols = float(np.std(np.log10(r_dm_brk) - (sl_rad_brk * np.log10(masses_brk) + ic_rad_brk)))
         rms_rad_brk_fixed_1_over_3 = float(np.std(np.log10(np.asarray(r_dm_brk) / (np.asarray(masses_brk) ** (1.0 / 3.0)))))
@@ -429,6 +491,29 @@ def run_confound_test():
                 'slope_log_rho_enc_vs_log_Mbar_right_censored_tobit': b_tob_rho_rc,
                 'slope_log_rho_enc_vs_log_Mbar_right_censored_tobit_err': se_tob_rho_rc,
                 'slope_log_rho_enc_right_censored_p': p_tob_rho_rc,
+                'censored_profile_monotonicity_diagnostics': {
+                    'n_left_censored': int(n_cens_mono),
+                    'n_rho_enc_decreasing_outward_at_Rmin': int(n_rho_dec_at_rmin),
+                    'frac_rho_enc_decreasing_outward_at_Rmin': float(n_rho_dec_at_rmin / max(n_cens_mono, 1)),
+                    'n_g_bar_increasing_outward_at_Rmin': int(n_gbar_inc_at_rmin),
+                    'frac_g_bar_increasing_outward_at_Rmin': float(n_gbar_inc_at_rmin / max(n_cens_mono, 1)),
+                    'n_g_bar_peak_gt_g_bar_at_Rmin': int(n_gbar_peak_gt_rmin),
+                    'frac_g_bar_peak_gt_g_bar_at_Rmin': float(n_gbar_peak_gt_rmin / max(n_cens_mono, 1)),
+                    'note': (
+                        f'At threshold {thresh:.2f}, rho_enc(R) decreases monotonically outward at R_min for '
+                        f'{n_rho_dec_at_rmin}/{n_cens_mono} ({100.0 * n_rho_dec_at_rmin / max(n_cens_mono, 1):.1f}%) '
+                        f'of left-censored systems, validating right-censoring (rho_enc(R_DM) >= rho_enc(R_min)). '
+                        f'By contrast, g_bar(R) = V_bar(R)^2/R is still rising outward at R_min in '
+                        f'{n_gbar_inc_at_rmin}/{n_cens_mono} ({100.0 * n_gbar_inc_at_rmin / max(n_cens_mono, 1):.1f}%) '
+                        f'of left-censored systems (and {n_gbar_peak_gt_rmin}/{n_cens_mono} = '
+                        f'{100.0 * n_gbar_peak_gt_rmin / max(n_cens_mono, 1):.1f}% peak outside R_min), '
+                        f'so a uniform right-censored Tobit regression on g_bar is physically mis-specified and is omitted; '
+                        f'constant-acceleration onset is instead tested directly on the n={len(masses_brk)} resolved '
+                        f'interior crossings (g_bar slope {accel_stats_brk["slope_vs_mass"]:+.3f} +/- '
+                        f'{accel_stats_brk["slope_err"]:.3f}, p = {accel_stats_brk["pearson_p"]:.2e}) and via the '
+                        f'full-profile RAR/BTFR and Apertif AWES tests.'
+                    ),
+                },
                 'note': 'Low-surface-brightness dwarfs with central Sigma_0 < Sigma_crit are unscreened to r=0 (R_DM = 0 physically); treating R_DM = 0 systems as finite log-normal upper bounds log10(R_DM) <= log10(R_min) pulls the low-mass tail toward -inf and inflates the apparent log-log slope above the resolved interior crossing slope (0.36-0.49) and the Step 12 two-branch kinetic law (0.502).',
             },
             'median_Rdm_over_Rd': float(np.median(rdm_over_rd)) if rdm_over_rd else None,
@@ -453,15 +538,20 @@ def run_confound_test():
                     'slope_err_censored': float(se_cens_size),
                     'p_value_censored': float(p_cens_size),
                     'explanation': (
-                        'For the 93 left-censored low-mass galaxies (mean log10 M_bar = 9.51), '
-                        'R_DM is pinned to the innermost telescope radial bin R_min, which tracks '
-                        'R_d (r = +0.410, p = 4.6e-5; median R_min/R_d = 0.396) with a negative '
-                        'slope d log(R_min/R_d)/d log M_bar = -0.245. Pooling those 93 sampling-floor '
-                        'points with the 75 resolved crossings (mean log10 M_bar = 10.17, median '
-                        'R_DM/R_d = 1.236, slope +0.116) creates a Simpson-paradox cancellation on '
-                        'the raw N=168 grid (apparent slope +0.053, p = 0.23) and inflates the '
-                        'apparent M^(1/3) scatter from 0.366 dex (resolved) / 0.180 dex (enclosed '
-                        'mass) to 0.483 dex.'
+                        f'For the {int(np.sum(tcens_arr))} left-censored low-mass galaxies '
+                        f'(mean log10 M_bar = {float(np.mean(np.log10(m_all_arr[tcens_arr]))):.2f}), '
+                        f'R_DM is pinned to the innermost telescope radial bin R_min, which tracks '
+                        f'R_d (r = {float(r_rmin_rd_cens):+.3f}, p = {float(p_rmin_rd_cens):.2e}; '
+                        f'median R_min/R_d = {float(np.median(r_interp_all_arr[tcens_arr] / rd_all_arr[tcens_arr])):.3f}) '
+                        f'with a negative slope d log(R_min/R_d)/d log M_bar = {float(sl_cens_size):+.3f}. '
+                        f'Pooling those {int(np.sum(tcens_arr))} sampling-floor points with the '
+                        f'{len(masses_brk)} resolved crossings (mean log10 M_bar = {float(np.mean(np.log10(masses_brk))):.2f}, '
+                        f'median R_DM/R_d = {float(np.median(rdm_over_rd_brk)):.3f}, '
+                        f'slope {size_stats_brk["slope_vs_mass"]:+.3f}) creates a Simpson-paradox cancellation '
+                        f'on the raw N={len(masses)} grid (apparent slope {size_stats["slope_vs_mass"]:+.3f}, '
+                        f'p = {size_stats["pearson_p"]:.2g}) and inflates the apparent M^(1/3) scatter from '
+                        f'{rms_rad_brk_fixed_1_over_3:.3f} dex (resolved) / {float(np.std(resid_enc_brk)):.3f} dex '
+                        f'(enclosed mass) to {rms_rad_all_disc_fixed_1_over_3:.3f} dex.'
                     ),
                 },
                 'selection_sensitivity_decomposition': {

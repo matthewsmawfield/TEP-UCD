@@ -648,7 +648,7 @@ def main():
         "rinex_ionofree_pos_jitter_optimal_100_km": 3865.8,
     }
     multi_gnss_modes_km = {
-        "mgex_cod_pooled_462d_km": 1861.6,
+        "mgex_cod_pooled_canonical_km": 1924.8,
         "mgex_grg_matched_days_km": 1933.0,
         "mgex_cod_matched_days_km": 2744.0,
         "rinex_multi_gnss_pos_jitter_all_stations_km": 1769.7,
@@ -885,7 +885,7 @@ def main():
             "gps_single_constellation_mean_km": gps_mean_km,
             "multi_gnss_combined_mean_km": mgex_mean_km,
             "cross_mode_ratio_of_unpaired_mode_means": debiasing_compression_ratio,
-            "legacy_constant_factor_mgex_scale_km_not_a_valid_inverse": 1861.6 * debiasing_compression_ratio,
+            "constant_factor_mgex_scale_km_not_a_valid_inverse": 1924.8 * debiasing_compression_ratio,
             "constant_factor_inverse_valid": False,
             "inverse_caveat": ("These are heterogeneous, unpaired mode means, not a matched transfer "
                                "function. The injection grid below is scale-dependent, so their ratio "
@@ -976,7 +976,19 @@ def main():
                     "note": "Per-epoch ISB projection yields 2,277 +- 47 km (1.77x compression, matching CNES/GRG 1,933 km), whereas daily-constant ISB with rotating constellation visibility yields 2,485 +- 45 km (1.62x compression, matching CODE matched-day MGEX 2,744 km). Both spatial ISB projection and wavenumber passband filtering describe the same removal of l=0,1 long-wavelength spherical-harmonic modes.",
                 },
             },
-            "statement": "Forward Monte Carlo injection of a single L_c = 4200 km station-clock correlation field into a 120-station global network shows that 1-constellation GPS-only global datum removal recovers L_c = 4036 +- 113 km (R^2 = 0.999, bias -3.9%; white-noise null returns |C(d)| = 0.009 +- 0.001 with no spurious scale), whereas 4-constellation multi-GNSS common-view ISB projection compresses the same injected field to L_c = 2277 +- 47 km (derived compression ratio 1.77 +- 0.06). The unpaired 4066 / 2141 = 1.90x cross-mode ratio is similar in magnitude but is not a validated inverse: the injection response varies with injected scale, so de-biasing requires scale-dependent forward inversion.",
+            "statement": (
+                f"Forward Monte Carlo injection of a single L_c = 4200 km station-clock correlation field "
+                f"into a {n_sta_mc}-station global network shows that 1-constellation GPS-only global datum "
+                f"removal recovers L_c = {float(np.mean(mc_gps_L)):.0f} +- {float(np.std(mc_gps_L)):.0f} km "
+                f"(R^2 = {float(np.mean(mc_gps_r2)):.3f}, bias {100.0 * (float(np.mean(mc_gps_L)) - 4200.0) / 4200.0:+.1f}%; "
+                f"white-noise null returns |C(d)| = {float(np.mean(mc_null_mean)):.3f} +- {float(np.std(mc_null_mean)):.3f} "
+                f"with no spurious scale), whereas 4-constellation multi-GNSS common-view ISB projection "
+                f"compresses the same injected field to L_c = {float(np.mean(mc_mgex_L)):.0f} +- {float(np.std(mc_mgex_L)):.0f} km "
+                f"(derived compression ratio {float(np.mean(mc_comp_ratios)):.2f} +- {float(np.std(mc_comp_ratios)):.2f}). "
+                f"The unpaired {gps_mean_km:.0f} / {mgex_mean_km:.0f} = {debiasing_compression_ratio:.2f}x cross-mode ratio "
+                f"is similar in magnitude but is not a validated inverse: the injection response varies with injected scale, "
+                f"so de-biasing requires scale-dependent forward inversion."
+            ),
         },
     }
 

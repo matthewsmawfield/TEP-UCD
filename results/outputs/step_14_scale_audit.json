@@ -88,16 +88,16 @@
     "R_T_earth_km": 4146.360558419803,
     "ratio_centroid_over_R_T": 1.1757022378186046,
     "effective_compton_at_transition_km": 7807.857803064519,
-    "predicted_surface_covariance_L_c_km": 4010.2440851209226,
+    "predicted_surface_covariance_L_c_km": 4010.2440820294214,
     "observed_gnss_L_c_km": 4200.0,
-    "fractional_agreement_vs_gnss": -0.04517997973311367,
-    "exponential_fit_r2": 0.9268998093311892,
+    "fractional_agreement_vs_gnss": -0.04517998046918538,
+    "exponential_fit_r2": 0.9268998093311875,
     "full_volume_yukawa_integral": {
-      "two_param_L_c_vol_km": 3043.833863440115,
-      "two_param_amplitude_A": 1.1252553745799263,
-      "two_param_R2": 0.9851601755316606,
-      "one_param_anchored_L_c_vol_km": 3212.9413834322263,
-      "one_param_anchored_R2": 0.9814479891195012,
+      "two_param_L_c_vol_km": 3043.83386365898,
+      "two_param_amplitude_A": 1.1252553745868608,
+      "two_param_R2": 0.9851601755316399,
+      "one_param_anchored_L_c_vol_km": 3212.9413832605837,
+      "one_param_anchored_R2": 0.981447989119453,
       "reduced_picard_comparison": {
         "damping_omega": 0.35,
         "n_iterations": 100,
@@ -144,36 +144,36 @@
     "rhoT_sensitivity_scan": {
       "rhoT_5_g_cm3": {
         "R_T_earth_km": 6581.937112275045,
-        "fixed_quartic_lambda_L_c_km": 4010.2440851209226,
+        "fixed_quartic_lambda_L_c_km": 4010.2440820294214,
         "rhoT_scaled_compton_km": 12394.201690202732,
-        "rhoT_scaled_compton_L_c_km": 4105.4298955122895,
+        "rhoT_scaled_compton_L_c_km": 4105.429891914258,
         "exact_3d_yukawa_convolution_lam_earth_km": 6044.672936060844,
         "exact_3d_yukawa_convolution_L_c_km": 6329.127955429764,
         "saturation_core_kernel_L_c_km": 6900.598889834142
       },
       "rhoT_20_g_cm3": {
         "R_T_earth_km": 4146.360558419803,
-        "fixed_quartic_lambda_L_c_km": 4010.2440851209226,
+        "fixed_quartic_lambda_L_c_km": 4010.2440820294214,
         "rhoT_scaled_compton_km": 7807.857803064519,
-        "rhoT_scaled_compton_L_c_km": 4010.2322925680146,
+        "rhoT_scaled_compton_L_c_km": 4010.2322889148295,
         "exact_3d_yukawa_convolution_lam_earth_km": 3807.9053359364525,
         "exact_3d_yukawa_convolution_L_c_km": 3951.2046226582415,
         "saturation_core_kernel_L_c_km": 4310.7697195294595
       },
       "rhoT_50_g_cm3": {
         "R_T_earth_km": 3055.0645803877396,
-        "fixed_quartic_lambda_L_c_km": 4010.2440851209226,
+        "fixed_quartic_lambda_L_c_km": 4010.2440820294214,
         "rhoT_scaled_compton_km": 5752.878816678964,
-        "rhoT_scaled_compton_L_c_km": 3904.365893254908,
+        "rhoT_scaled_compton_L_c_km": 3904.365890666292,
         "exact_3d_yukawa_convolution_lam_earth_km": 2805.6886402861387,
         "exact_3d_yukawa_convolution_L_c_km": 2888.1528930712952,
         "saturation_core_kernel_L_c_km": 3152.2977753658565
       },
       "rhoT_200_g_cm3": {
         "R_T_earth_km": 1924.5700868093802,
-        "fixed_quartic_lambda_L_c_km": 4010.2440851209226,
+        "fixed_quartic_lambda_L_c_km": 4010.2440820294214,
         "rhoT_scaled_compton_km": 3624.086559314068,
-        "rhoT_scaled_compton_L_c_km": 3649.5131771935157,
+        "rhoT_scaled_compton_L_c_km": 3649.5131774727734,
         "exact_3d_yukawa_convolution_lam_earth_km": 1767.4730886737157,
         "exact_3d_yukawa_convolution_L_c_km": 1795.7928880894126,
         "saturation_core_kernel_L_c_km": 1959.8304575240122
@@ -181,16 +181,16 @@
     },
     "baseline_window_sensitivity_scan": {
       "d_200_to_6000_km": {
-        "L_c_prem_km": 3290.2419531006262,
-        "amplitude_A": 1.2701682557710727
+        "L_c_prem_km": 3290.241952920102,
+        "amplitude_A": 1.2701682556691425
       },
       "d_200_to_8000_km": {
-        "L_c_prem_km": 4010.2322925680146,
-        "amplitude_A": 1.2524520212407781
+        "L_c_prem_km": 4010.2322889148295,
+        "amplitude_A": 1.252452021888689
       },
       "d_200_to_10000_km": {
-        "L_c_prem_km": 4594.6801892987105,
-        "amplitude_A": 1.2385795282134964
+        "L_c_prem_km": 4594.680182654794,
+        "amplitude_A": 1.2385795292240809
       }
     }
   },
@@ -207,7 +207,7 @@
       "rinex_ionofree_pos_jitter_optimal_100_km": 3865.8
     },
     "multi_gnss_combined_modes_km": {
-      "mgex_cod_pooled_462d_km": 1861.6,
+      "mgex_cod_pooled_canonical_km": 1924.8,
       "mgex_grg_matched_days_km": 1933.0,
       "mgex_cod_matched_days_km": 2744.0,
       "rinex_multi_gnss_pos_jitter_all_stations_km": 1769.7,
@@ -215,9 +215,9 @@
       "rinex_multi_gnss_pos_jitter_optimal_100_km": 2726.2
     },
     "gps_single_constellation_mean_km": 4066.1333333333337,
-    "multi_gnss_combined_mean_km": 2140.75,
-    "cross_mode_ratio_of_unpaired_mode_means": 1.8993966289073145,
-    "legacy_constant_factor_mgex_scale_km_not_a_valid_inverse": 3535.9167643738565,
+    "multi_gnss_combined_mean_km": 2151.2833333333333,
+    "cross_mode_ratio_of_unpaired_mode_means": 1.890096609000829,
+    "constant_factor_mgex_scale_km_not_a_valid_inverse": 3638.0579530047958,
     "constant_factor_inverse_valid": false,
     "inverse_caveat": "These are heterogeneous, unpaired mode means, not a matched transfer function. The injection grid below is scale-dependent, so their ratio is an offset diagnostic only and must not be used to assign a unique full-band-equivalent MGEX scale.",
     "real_cddis_rinex3_single_constellation_reprocessing_2023_4q": {
@@ -712,7 +712,7 @@
         "note": "Per-epoch ISB projection yields 2,277 +- 47 km (1.77x compression, matching CNES/GRG 1,933 km), whereas daily-constant ISB with rotating constellation visibility yields 2,485 +- 45 km (1.62x compression, matching CODE matched-day MGEX 2,744 km). Both spatial ISB projection and wavenumber passband filtering describe the same removal of l=0,1 long-wavelength spherical-harmonic modes."
       }
     },
-    "statement": "Forward Monte Carlo injection of a single L_c = 4200 km station-clock correlation field into a 120-station global network shows that 1-constellation GPS-only global datum removal recovers L_c = 4036 +- 113 km (R^2 = 0.999, bias -3.9%; white-noise null returns |C(d)| = 0.009 +- 0.001 with no spurious scale), whereas 4-constellation multi-GNSS common-view ISB projection compresses the same injected field to L_c = 2277 +- 47 km (derived compression ratio 1.77 +- 0.06). The unpaired 4066 / 2141 = 1.90x cross-mode ratio is similar in magnitude but is not a validated inverse: the injection response varies with injected scale, so de-biasing requires scale-dependent forward inversion."
+    "statement": "Forward Monte Carlo injection of a single L_c = 4200 km station-clock correlation field into a 120-station global network shows that 1-constellation GPS-only global datum removal recovers L_c = 4036 +- 113 km (R^2 = 0.999, bias -3.9%; white-noise null returns |C(d)| = 0.009 +- 0.001 with no spurious scale), whereas 4-constellation multi-GNSS common-view ISB projection compresses the same injected field to L_c = 2277 +- 47 km (derived compression ratio 1.77 +- 0.06). The unpaired 4066 / 2151 = 1.89x cross-mode ratio is similar in magnitude but is not a validated inverse: the injection response varies with injected scale, so de-biasing requires scale-dependent forward inversion."
   },
   "interior_scope": "Unit-kinetic Yukawa and reduced Picard benchmarks. Picard lengths are centroid rescalings. Step 17 supplies the two-branch response."
 }

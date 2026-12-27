@@ -1,61 +1,61 @@
 <h2>Appendix A: GNSS Calibration — Summary of Evidence</h2>
 
 <p>
-    The claim that terrestrial clock correlations calibrate a fundamental density parameter ($\rho_T \approx 20$ g/cm³) is extraordinary and requires rigorous justification. This appendix summarizes the key validation results from the companion GNSS papers (Smawfield 2025b,c,d) and addresses common concerns about systematics.
+ The claim that terrestrial clock correlations calibrate a fundamental density parameter ($\rho_T \approx 20$ g/cm³) is extraordinary and requires rigorous justification. This appendix summarizes the key validation results from the companion GNSS papers (Smawfield 2025b,c,d) and addresses common concerns about systematics.
 </p>
 
 <h3>A.1 Physical Mechanism</h3>
 <p>
-    In the TEP framework, the scalar field $\phi$ modulates proper time via a conformal factor $A(\phi) = \exp(\beta_A\phi/M_{\text{Pl}})$. Near a gravitating mass, the field profile creates a spatial gradient in clock rates. GNSS atomic clocks, distributed across Earth's gravitational field, sample this gradient at different radial positions. The characteristic correlation length $L_c \approx 4200$ km corresponds to the scale where the scalar field's gradient becomes steep enough to produce measurable timing correlations—the saturation radius for Earth's mass.
+ In the TEP framework, the scalar field $\phi$ modulates proper time via a conformal factor $A(\phi) = \exp(\beta_A\phi/M_{\text{Pl}})$. Near a gravitating mass, the field profile creates a spatial gradient in clock rates. GNSS atomic clocks, distributed across Earth's gravitational field, sample this gradient at different radial positions. The characteristic correlation length $L_c \approx 4200$ km corresponds to the scale where the scalar field's gradient becomes steep enough to produce measurable timing correlations—the saturation radius for Earth's mass.
 </p>
 
 <h3>A.2 Why Not Ionospheric, Tropospheric, or Orbital Systematics?</h3>
 
 <h4>Scale Separation</h4>
 <p>
-    The 4200 km correlation length is distinct from known geodetic systematics:
+ The 4200 km correlation length is distinct from known geodetic systematics:
 </p>
 <ul>
-    <li><strong>Tropospheric correlations:</strong> ~100–500 km (weather systems)</li>
-    <li><strong>Ionospheric correlations:</strong> ~500–2000 km (TEC structures)</li>
-    <li><strong>Orbital harmonics:</strong> ~12 hr (half-sidereal period)</li>
+ <li><strong>Tropospheric correlations:</strong> ~100–500 km (weather systems)</li>
+ <li><strong>Ionospheric correlations:</strong> ~500–2000 km (TEC structures)</li>
+ <li><strong>Orbital harmonics:</strong> ~12 hr (half-sidereal period)</li>
 </ul>
 <p>
-    Power spectral analysis shows the 4200 km feature as a persistent background covariance floor in the GPS-only clean baseline, with no counterpart in ionospheric or tropospheric delay products; combined multi-GNSS receiver-clock products (Paper 14) recover the same band-ordered correlation structure.
+ Power spectral analysis shows the 4200 km feature as a persistent background covariance floor in the GPS-only clean baseline, with no counterpart in ionospheric or tropospheric delay products; combined multi-GNSS receiver-clock products (Paper 14) recover the same band-ordered correlation structure.
 </p>
 
 <h4>Multi-Center Verification</h4>
 <p>
-    The correlation structure persists across independent clock solutions from three analysis centers:
+ The correlation structure persists across independent clock solutions from three analysis centers:
 </p>
 
 <table class="data-table" style="margin: 20px 0;">
 <thead>
 <tr>
-    <th>Center</th>
-    <th>λ Median (km)</th>
-    <th>95% CI (km)</th>
-    <th>R² (pooled)</th>
+ <th>Center</th>
+ <th>λ Median (km)</th>
+ <th>95% CI (km)</th>
+ <th>R² (pooled)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-    <td>CODE</td>
-    <td>4,181</td>
-    <td>1,198–5,918</td>
-    <td>0.920</td>
+ <td>CODE</td>
+ <td>4,181</td>
+ <td>1,198–5,918</td>
+ <td>0.920</td>
 </tr>
 <tr>
-    <td>IGS Combined</td>
-    <td>3,763</td>
-    <td>3,197–4,871</td>
-    <td>0.968</td>
+ <td>IGS Combined</td>
+ <td>3,763</td>
+ <td>3,197–4,871</td>
+ <td>0.968</td>
 </tr>
 <tr>
-    <td>ESA Final</td>
-    <td>3,193</td>
-    <td>2,532–3,984</td>
-    <td>0.970</td>
+ <td>ESA Final</td>
+ <td>3,193</td>
+ <td>2,532–3,984</td>
+ <td>0.970</td>
 </tr>
 </tbody>
 </table>
@@ -63,63 +63,63 @@
 
 <h4>Null Tests</h4>
 <p>
-    Three null tests were performed (all satisfied at &gt;5σ):
+ Three null tests were performed (all satisfied at &gt;5σ):
 </p>
 <ol>
-    <li><strong>Epoch randomization:</strong> Shuffling satellite epochs destroys the correlation ($r^2 &lt; 0.01$, $N = 1000$ shuffles)</li>
-    <li><strong>Residual shuffling:</strong> Shuffling clock residuals within each satellite eliminates the spatial structure</li>
-    <li><strong>White noise injection:</strong> Replacing real data with white noise yields no coherent scale</li>
+ <li><strong>Epoch randomization:</strong> Shuffling satellite epochs destroys the correlation ($r^2 &lt; 0.01$, $N = 1000$ shuffles)</li>
+ <li><strong>Residual shuffling:</strong> Shuffling clock residuals within each satellite eliminates the spatial structure</li>
+ <li><strong>White noise injection:</strong> Replacing real data with white noise yields no coherent scale</li>
 </ol>
 
 <h3>A.3 25-Year Temporal Stability</h3>
 <p>
-    The correlation length has been confirmed over a 25-year temporal baseline (1999–2024) using CODE final products. The signal shows:
+ The correlation length has been confirmed over a 25-year temporal baseline (1999–2024) using CODE final products. The signal shows:
 </p>
 <ul>
-    <li>Decadal stability (no secular drift)</li>
-    <li>Persistent spatial anisotropy</li>
-    <li>Strong orbital velocity coupling ($r = -0.86$, $p = 0.002$ for Southern Hemisphere)</li>
-    <li>Annual-phase direction recovery near Earth's aphelion velocity tangent; the directed CMB-apex template is anti-phase</li>
+ <li>Decadal stability (no secular drift)</li>
+ <li>Persistent spatial anisotropy</li>
+ <li>Strong orbital velocity coupling ($r = -0.86$, $p = 0.002$ for Southern Hemisphere)</li>
+ <li>Annual-phase direction recovery near Earth's aphelion velocity tangent; the directed CMB-apex template is anti-phase</li>
 </ul>
 
 <h3>A.4 Raw RINEX Validation</h3>
 <p>
-    To strongly constrain the processing artifact hypothesis, the correlation was detected in raw RINEX observations processed with Single Point Positioning (SPP) using broadcast ephemerides only—no network solutions, no precise orbits, no clock products.
+ To strongly constrain the processing artifact hypothesis, the correlation was detected in raw RINEX observations processed with Single Point Positioning (SPP) using broadcast ephemerides only—no network solutions, no precise orbits, no clock products.
 </p>
 
 <table class="data-table" style="margin: 20px 0;">
 <thead>
 <tr>
-    <th>Signature</th>
-    <th>PPP (Processed)</th>
-    <th>SPP (Raw)</th>
-    <th>Status</th>
+ <th>Signature</th>
+ <th>PPP (Processed)</th>
+ <th>SPP (Raw)</th>
+ <th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-    <td>Exponential decay</td>
-    <td>R² = 0.92–0.97</td>
-    <td>R² = 0.94</td>
-    <td>✓ Confirmed</td>
+ <td>Exponential decay</td>
+ <td>R² = 0.92–0.97</td>
+ <td>R² = 0.94</td>
+ <td>✓ Confirmed</td>
 </tr>
 <tr>
-    <td>Directional anisotropy</td>
-    <td>Detected</td>
-    <td>Detected</td>
-    <td>✓ Confirmed</td>
+ <td>Directional anisotropy</td>
+ <td>Detected</td>
+ <td>Detected</td>
+ <td>✓ Confirmed</td>
 </tr>
 <tr>
-    <td>Orbital velocity coupling</td>
-    <td>r = −0.86</td>
-    <td>Detected</td>
-    <td>✓ Confirmed</td>
+ <td>Orbital velocity coupling</td>
+ <td>r = −0.86</td>
+ <td>Detected</td>
+ <td>✓ Confirmed</td>
 </tr>
 <tr>
-    <td>Preferred-direction recovery</td>
-    <td>RA = 6°, Dec = +4°; ~6° from aphelion velocity tangent; CMB apex anti-phase</td>
-    <td>Detected</td>
-    <td>✓ Confirmed</td>
+ <td>Preferred-direction recovery</td>
+ <td>RA = 6°, Dec = +4°; ~6° from aphelion velocity tangent; CMB apex anti-phase</td>
+ <td>Detected</td>
+ <td>✓ Confirmed</td>
 </tr>
 </tbody>
 </table>
@@ -130,27 +130,27 @@
 <div class="callout">
 <h4>What GNSS Measures</h4>
 <p>
-    The GNSS analysis measures a characteristic correlation length $L_c \approx 4200$ km in atomic clock residuals. This length is operationally interpreted as the projected Temporal Topology covariance scale associated with $R_T(M_\oplus)$, the geometric saturation scale for Earth's mass under the TEP framework.
+ The GNSS analysis measures a characteristic correlation length $L_c \approx 4200$ km in atomic clock residuals. This length is operationally interpreted as the projected Temporal Topology covariance scale associated with $R_T(M_\oplus)$, the geometric saturation scale for Earth's mass under the TEP framework.
 </p>
 </div>
 
 <div class="callout">
 <h4>Scope of the GNSS Calibration</h4>
 <p>
-    The GNSS analysis measures the spatial covariance scale $L_c$ of the clock-sector residual field and uses it to anchor $\rho_T \approx 20$ g/cm³. Whether that macroscopic scale originates from a soliton-like Temporal Topology transition is tested by its out-of-sample transfer across the astrophysical mass hierarchy in the main text.
+ The GNSS analysis measures the spatial covariance scale $L_c$ of the clock-sector residual field and uses it to anchor $\rho_T \approx 20$ g/cm³. Whether that macroscopic scale originates from a soliton-like Temporal Topology transition is tested by its out-of-sample transfer across the astrophysical mass hierarchy in the main text.
 </p>
 </div>
 
 <h3>A.6 Companion Papers</h3>
 <p>
-    Full methodology, data products, and reproducibility information are available in the companion papers:
+ Full methodology, data products, and reproducibility information are available in the companion papers:
 </p>
 <ul>
-    <li><strong>Smawfield 2025b:</strong> Multi-center validation (CODE, ESA, IGS)</li>
-    <li><strong>Smawfield 2025c:</strong> 25-year longitudinal analysis</li>
-    <li><strong>Smawfield 2025d:</strong> Raw RINEX validation</li>
-    <li><strong>Smawfield 2025f:</strong> Integrated synthesis (TEP-GTE)</li>
+ <li><strong>Smawfield 2025b:</strong> Multi-center validation (CODE, ESA, IGS)</li>
+ <li><strong>Smawfield 2025c:</strong> 25-year longitudinal analysis</li>
+ <li><strong>Smawfield 2025d:</strong> Raw RINEX validation</li>
+ <li><strong>Smawfield 2025f:</strong> Integrated synthesis (TEP-GTE)</li>
 </ul>
 <p>
-    Analysis code and data products are available at: <a href="https://github.com/matthewsmawfield/TEP-GNSS">github.com/matthewsmawfield/TEP-GNSS</a>
+ Analysis code and data products are available at: <a href="https://github.com/matthewsmawfield/TEP-GNSS">github.com/matthewsmawfield/TEP-GNSS</a>
 </p>

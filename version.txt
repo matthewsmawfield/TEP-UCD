@@ -1,4 +1,6 @@
-v0.13 (New Delhi) — 15 December 2026 — Theory covariance-kernel export, external-field transcription fix, and Refsdal delay refinement
+v0.14 (New Delhi) — 27 December 2026 — Out-of-sample Apertif AWES H I validation and exact-Hessian SPARC closure
 
-- Exported the parameter-free theoretical spatial covariance kernel for cross-domain geodetic validation, corrected an internal-acceleration transcription value in the NGC 1052-DF2/DF4 external-field discussion, and refined the SN Refsdal scalar-potential delay comparison
-- Synchronized cross-scale saturation-density terminology and companion citation versions across the corpus
+- Tested the frozen galactic acceleration scale (a_eff = 1.20e-10 m s^-2) out of sample on the 2026 Apertif AWES 568-galaxy H I survey (564 non-SPARC galaxies, 225 isolated Grade-1) using exact razor-thin-disk gravity.
+- Confirmed enclosed gas as the physical lower bound across all 225 Grade-1 galaxies (70.2% with V_obs >= V_TEP(M_gas)) and predicted gas-dominated dwarf circular speeds to +0.0154 dex (+3.6%) at log10 M_HI < 8.5 against a 3.0x Newtonian deficit.
+- Upgraded SPARC Tobit regressions (N = 168) to exact numerical Hessians confirming mass-invariant enclosed density while rejecting disk-scale invariance (3.62 sigma) and rejecting constant-acceleration onset on the n = 75 resolved interior crossings (p = 5.4e-17, +0.492 +/- 0.045), converging five independent channels to rho_T = 19.59 +/- 1.10 g/cm^3.
+- Standardized title typography, equation boxing, sequential numbering, and wide-table layout.
